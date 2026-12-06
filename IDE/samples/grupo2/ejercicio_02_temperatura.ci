@@ -1,0 +1,6 @@
+; Código intermedio de tres direcciones
+read sonidos
+t1 = sonidos / 4
+t2 = t1 + 40
+temperatura = t2
+print temperatura

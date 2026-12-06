@@ -1,0 +1,8 @@
+main {
+    int sonidos;
+    real temperatura;
+
+    cin(sonidos);
+    temperatura = sonidos / 4 + 40;
+    cout(temperatura);
+}

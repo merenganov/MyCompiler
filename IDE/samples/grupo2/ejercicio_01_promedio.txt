@@ -1,0 +1,12 @@
+main {
+    int matricula;
+    real calificacion1, calificacion2, calificacion3, calificacion4, calificacion5;
+    real promedio;
+
+    cin(matricula);
+    cin(calificacion1, calificacion2, calificacion3, calificacion4, calificacion5);
+    promedio = (calificacion1 + calificacion2 + calificacion3 + calificacion4 + calificacion5) / 5;
+
+    cout(matricula);
+    cout(promedio);
+}

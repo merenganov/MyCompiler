@@ -1,0 +1,54 @@
+; Código intermedio de tres direcciones
+read cantidadAnios
+aniosProcesados = 0
+total1 = 0
+total2 = 0
+total3 = 0
+total4 = 0
+total5 = 0
+maximoVino2 = -1
+anioMaximo = 0
+L1:
+t1 = aniosProcesados < cantidadAnios
+ifFalse t1 goto L2
+read anio
+read vino1
+read vino2
+read vino3
+read vino4
+read vino5
+t2 = vino1 + vino2
+t3 = t2 + vino3
+t4 = t3 + vino4
+t5 = t4 + vino5
+totalAnual = t5
+print totalAnual
+t6 = total1 + vino1
+total1 = t6
+t7 = total2 + vino2
+total2 = t7
+t8 = total3 + vino3
+total3 = t8
+t9 = total4 + vino4
+total4 = t9
+t10 = total5 + vino5
+total5 = t10
+t11 = vino2 > maximoVino2
+ifFalse t11 goto L3
+maximoVino2 = vino2
+anioMaximo = anio
+L3:
+t12 = vino3 == 0
+ifFalse t12 goto L5
+print anio
+L5:
+aniosProcesados = aniosProcesados + 1
+goto L1
+L2:
+print total1
+print total2
+print total3
+print total4
+print total5
+print anioMaximo
+print maximoVino2

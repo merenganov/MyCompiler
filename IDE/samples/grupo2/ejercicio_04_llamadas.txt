@@ -1,0 +1,44 @@
+main {
+    int cantidad, numero, tipo, llamadasLocales;
+    real duracion, costo, total;
+
+    cin(cantidad);
+    numero = 1;
+    llamadasLocales = 0;
+    total = 0;
+
+    while (numero <= cantidad) {
+        cin(tipo);
+        cin(duracion);
+        costo = 0;
+
+        if (tipo == 1) {
+            if (duracion <= 3) {
+                costo = 7.59;
+            } else {
+                costo = 7.59 + (duracion - 3) * 3.03;
+            }
+        } else {
+            if (tipo == 2) {
+                if (duracion <= 3) {
+                    costo = 1.20;
+                } else {
+                    costo = 1.20 + (duracion - 3) * 0.48;
+                }
+            } else {
+                if (tipo == 3) {
+                    llamadasLocales++;
+                    if (llamadasLocales > 50) {
+                        costo = 0.60;
+                    }
+                }
+            }
+        }
+
+        total = total + costo;
+        cout(costo);
+        numero++;
+    }
+
+    cout(total);
+}

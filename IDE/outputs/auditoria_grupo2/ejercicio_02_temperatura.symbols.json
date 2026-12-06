@@ -1,0 +1,26 @@
+[
+  {
+    "name": "sonidos",
+    "data_type": "int",
+    "lines": [
+      2,
+      5,
+      6
+    ],
+    "address": 0,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "temperatura",
+    "data_type": "real",
+    "lines": [
+      3,
+      6,
+      7
+    ],
+    "address": 1,
+    "scope": "scope_1",
+    "value": null
+  }
+]

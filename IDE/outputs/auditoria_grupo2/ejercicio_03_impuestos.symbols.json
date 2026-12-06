@@ -1,0 +1,48 @@
+[
+  {
+    "name": "precio",
+    "data_type": "real",
+    "lines": [
+      2,
+      4,
+      7,
+      8,
+      10,
+      11,
+      13,
+      14,
+      19
+    ],
+    "address": 0,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "impuesto",
+    "data_type": "real",
+    "lines": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      19,
+      20
+    ],
+    "address": 1,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "total",
+    "data_type": "real",
+    "lines": [
+      2,
+      19,
+      21
+    ],
+    "address": 2,
+    "scope": "scope_1",
+    "value": null
+  }
+]

@@ -1,0 +1,71 @@
+* Tiny Machine code generated from validated AST
+* initialize temporary memory pointer
+  0:    LD 6,0(0)
+* reserve TM memory location zero
+  1:    ST 0,0(0)
+* read input
+  2:    IN 0,0,0
+* store input
+  3:    ST 0,0(5)
+* INPUT_TYPE real
+* read input
+  4:    IN 0,0,0
+* store input
+  5:    ST 0,1(5)
+* INPUT_TYPE real
+* read input
+  6:    IN 0,0,0
+* store input
+  7:    ST 0,2(5)
+* INPUT_TYPE real
+* read input
+  8:    IN 0,0,0
+* store input
+  9:    ST 0,3(5)
+* INPUT_TYPE real
+* read input
+ 10:    IN 0,0,0
+* store input
+ 11:    ST 0,4(5)
+* INPUT_TYPE real
+* read input
+ 12:    IN 0,0,0
+* store input
+ 13:    ST 0,5(5)
+ 14:    LD 0,1(5)
+ 15:    ST 0,-1(6)
+ 16:    LD 0,2(5)
+ 17:    LD 1,-1(6)
+ 18:   ADD 0,1,0
+ 19:    ST 0,-1(6)
+ 20:    LD 0,3(5)
+ 21:    LD 1,-1(6)
+ 22:   ADD 0,1,0
+ 23:    ST 0,-1(6)
+ 24:    LD 0,4(5)
+ 25:    LD 1,-1(6)
+ 26:   ADD 0,1,0
+ 27:    ST 0,-1(6)
+ 28:    LD 0,5(5)
+ 29:    LD 1,-1(6)
+ 30:   ADD 0,1,0
+ 31:    ST 0,-1(6)
+ 32:   LDC 0,5000(0)
+ 33:    ST 0,-2(6)
+ 34:    LD 1,-1(6)
+ 35:   LDC 0,1000(0)
+ 36:   MUL 0,1,0
+ 37:    ST 0,-1(6)
+ 38:    LD 1,-2(6)
+ 39:    LD 0,-1(6)
+ 40:   DIV 0,0,1
+* store assignment
+ 41:    ST 0,6(5)
+ 42:    LD 0,0(5)
+* write output
+ 43:   OUT 0,0,0
+ 44:    LD 0,6(5)
+* OUTPUT_TYPE real
+* write output
+ 45:   OUT 0,0,0
+ 46:  HALT 0,0,0

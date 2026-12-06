@@ -1,0 +1,86 @@
+[
+  {
+    "name": "matricula",
+    "data_type": "int",
+    "lines": [
+      2,
+      6,
+      10
+    ],
+    "address": 0,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "calificacion1",
+    "data_type": "real",
+    "lines": [
+      3,
+      7,
+      8
+    ],
+    "address": 1,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "calificacion2",
+    "data_type": "real",
+    "lines": [
+      3,
+      7,
+      8
+    ],
+    "address": 2,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "calificacion3",
+    "data_type": "real",
+    "lines": [
+      3,
+      7,
+      8
+    ],
+    "address": 3,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "calificacion4",
+    "data_type": "real",
+    "lines": [
+      3,
+      7,
+      8
+    ],
+    "address": 4,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "calificacion5",
+    "data_type": "real",
+    "lines": [
+      3,
+      7,
+      8
+    ],
+    "address": 5,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "promedio",
+    "data_type": "real",
+    "lines": [
+      4,
+      8,
+      11
+    ],
+    "address": 6,
+    "scope": "scope_1",
+    "value": null
+  }
+]

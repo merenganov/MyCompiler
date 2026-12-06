@@ -1,0 +1,241 @@
+test_accepts_ast_generated_by_existing_parser (test_persona2.SemanticAnalyzerTests.test_accepts_ast_generated_by_existing_parser) ... ok
+test_analyze_returns_compatible_result (test_persona2.SemanticAnalyzerTests.test_analyze_returns_compatible_result) ... ok
+test_analyzer_can_be_instantiated (test_persona2.SemanticAnalyzerTests.test_analyzer_can_be_instantiated) ... ok
+test_annotated_ast_is_an_independent_copy (test_persona2.SemanticAnalyzerTests.test_annotated_ast_is_an_independent_copy) ... ok
+test_assignment_to_undeclared_variable_has_no_secondary_type_error (test_persona2.SemanticAnalyzerTests.test_assignment_to_undeclared_variable_has_no_secondary_type_error) ... ok
+test_block_five_constructs_preserve_original_ast (test_persona2.SemanticAnalyzerTests.test_block_five_constructs_preserve_original_ast) ... ok
+test_braced_branch_declaration_uses_inner_scope (test_persona2.SemanticAnalyzerTests.test_braced_branch_declaration_uses_inner_scope) ... ok
+test_compound_logical_condition_is_valid (test_persona2.SemanticAnalyzerTests.test_compound_logical_condition_is_valid) ... ok
+test_consecutive_analyses_do_not_share_state (test_persona2.SemanticAnalyzerTests.test_consecutive_analyses_do_not_share_state) ... ok
+test_control_flow_analysis_preserves_original_ast (test_persona2.SemanticAnalyzerTests.test_control_flow_analysis_preserves_original_ast) ... ok
+test_declarations_and_uses_have_type_annotations (test_persona2.SemanticAnalyzerTests.test_declarations_and_uses_have_type_annotations) ... ok
+test_declared_and_undeclared_identifier_usage (test_persona2.SemanticAnalyzerTests.test_declared_and_undeclared_identifier_usage) ... FAIL
+test_division_by_zero_is_reported_without_secondary_error (test_persona2.SemanticAnalyzerTests.test_division_by_zero_is_reported_without_secondary_error) ... ok
+test_do_until_without_braces_is_supported (test_persona2.SemanticAnalyzerTests.test_do_until_without_braces_is_supported) ... ok
+test_do_while_is_supported (test_persona2.SemanticAnalyzerTests.test_do_while_is_supported) ... ok
+test_duplicate_declaration_in_same_scope (test_persona2.SemanticAnalyzerTests.test_duplicate_declaration_in_same_scope) ... ok
+test_else_branch_starts_from_pre_if_value_state (test_persona2.SemanticAnalyzerTests.test_else_branch_starts_from_pre_if_value_state) ... ok
+test_else_if_is_analyzed_without_unsupported_nodes (test_persona2.SemanticAnalyzerTests.test_else_if_is_analyzed_without_unsupported_nodes) ... ok
+test_equal_updates_in_if_branches_preserve_merged_value (test_persona2.SemanticAnalyzerTests.test_equal_updates_in_if_branches_preserve_merged_value) ... ok
+test_error_status_takes_priority_over_pending_operand (test_persona2.SemanticAnalyzerTests.test_error_status_takes_priority_over_pending_operand) ... ok
+test_function_arguments_use_values_before_call_side_effects (test_persona2.SemanticAnalyzerTests.test_function_arguments_use_values_before_call_side_effects) ... ok
+test_function_call_analyzes_arguments_not_callee_as_variable (test_persona2.SemanticAnalyzerTests.test_function_call_analyzes_arguments_not_callee_as_variable) ... ok
+test_function_call_argument_error_is_preserved (test_persona2.SemanticAnalyzerTests.test_function_call_argument_error_is_preserved) ... ok
+test_function_call_in_expression_has_no_invented_return_type (test_persona2.SemanticAnalyzerTests.test_function_call_in_expression_has_no_invented_return_type) ... ok
+test_function_call_invalidates_all_active_known_values (test_persona2.SemanticAnalyzerTests.test_function_call_invalidates_all_active_known_values) ... ok
+test_if_else_divergent_values_become_unknown (test_persona2.SemanticAnalyzerTests.test_if_else_divergent_values_become_unknown) ... ok
+test_if_else_equal_values_are_preserved (test_persona2.SemanticAnalyzerTests.test_if_else_equal_values_are_preserved) ... ok
+test_if_rejects_numeric_condition (test_persona2.SemanticAnalyzerTests.test_if_rejects_numeric_condition) ... ok
+test_if_then_else_end_uses_current_scope (test_persona2.SemanticAnalyzerTests.test_if_then_else_end_uses_current_scope) ... ok
+test_if_with_valid_boolean_condition (test_persona2.SemanticAnalyzerTests.test_if_with_valid_boolean_condition) ... ok
+test_incompatible_arithmetic_operator_has_no_secondary_assignment_error (test_persona2.SemanticAnalyzerTests.test_incompatible_arithmetic_operator_has_no_secondary_assignment_error) ... ok
+test_increment_in_loop_condition_is_flow_conservative (test_persona2.SemanticAnalyzerTests.test_increment_in_loop_condition_is_flow_conservative) ... ok
+test_increment_of_unknown_value_remains_unknown (test_persona2.SemanticAnalyzerTests.test_increment_of_unknown_value_remains_unknown) ... ok
+test_increment_rejects_incompatible_declared_type (test_persona2.SemanticAnalyzerTests.test_increment_rejects_incompatible_declared_type) ... ok
+test_increment_requires_identifier_target (test_persona2.SemanticAnalyzerTests.test_increment_requires_identifier_target) ... ok
+test_increment_undeclared_identifier_has_no_secondary_error (test_persona2.SemanticAnalyzerTests.test_increment_undeclared_identifier_has_no_secondary_error) ... ok
+test_increment_updates_known_values (test_persona2.SemanticAnalyzerTests.test_increment_updates_known_values) ... ok
+test_individual_and_multiple_declarations (test_persona2.SemanticAnalyzerTests.test_individual_and_multiple_declarations) ... ok
+test_inner_declaration_shadows_external_identifier (test_persona2.SemanticAnalyzerTests.test_inner_declaration_shadows_external_identifier) ... ok
+test_input_output_update_and_call_work_in_one_program (test_persona2.SemanticAnalyzerTests.test_input_output_update_and_call_work_in_one_program) ... ok
+test_input_undeclared_target_has_no_secondary_error (test_persona2.SemanticAnalyzerTests.test_input_undeclared_target_has_no_secondary_error) ... ok
+test_int_to_real_assignment_conversion (test_persona2.SemanticAnalyzerTests.test_int_to_real_assignment_conversion) ... ok
+test_integer_arithmetic_and_parser_precedence (test_persona2.SemanticAnalyzerTests.test_integer_arithmetic_and_parser_precedence) ... ok
+test_integer_division_produces_real_and_records_promotions (test_persona2.SemanticAnalyzerTests.test_integer_division_produces_real_and_records_promotions) ... FAIL
+test_integer_modulo_and_power_are_constant (test_persona2.SemanticAnalyzerTests.test_integer_modulo_and_power_are_constant) ... ok
+test_integer_operands_are_not_accepted_as_booleans (test_persona2.SemanticAnalyzerTests.test_integer_operands_are_not_accepted_as_booleans) ... ok
+test_invalid_inputs_are_rejected (test_persona2.SemanticAnalyzerTests.test_invalid_inputs_are_rejected) ... ok
+test_invalid_target_is_not_hidden_by_unsupported_expression (test_persona2.SemanticAnalyzerTests.test_invalid_target_is_not_hidden_by_unsupported_expression) ... ok
+test_literals_receive_types_and_values (test_persona2.SemanticAnalyzerTests.test_literals_receive_types_and_values) ... ok
+test_logical_and_applies_rhs_effects_only_when_required (test_persona2.SemanticAnalyzerTests.test_logical_and_applies_rhs_effects_only_when_required) ... ok
+test_logical_or_applies_rhs_effects_only_when_required (test_persona2.SemanticAnalyzerTests.test_logical_or_applies_rhs_effects_only_when_required) ... ok
+test_loop_changes_do_not_feed_constant_expression_after_loop (test_persona2.SemanticAnalyzerTests.test_loop_changes_do_not_feed_constant_expression_after_loop) ... ok
+test_mixed_numeric_comparison_records_promotion (test_persona2.SemanticAnalyzerTests.test_mixed_numeric_comparison_records_promotion) ... ok
+test_multiline_prefix_and_postfix_updates_preserve_form (test_persona2.SemanticAnalyzerTests.test_multiline_prefix_and_postfix_updates_preserve_form) ... FAIL
+test_negative_integer_exponent_is_rejected_safely (test_persona2.SemanticAnalyzerTests.test_negative_integer_exponent_is_rejected_safely) ... ok
+test_nested_if_structures_are_analyzed (test_persona2.SemanticAnalyzerTests.test_nested_if_structures_are_analyzed) ... ok
+test_nested_logical_short_circuit_restores_all_rhs_effects (test_persona2.SemanticAnalyzerTests.test_nested_logical_short_circuit_restores_all_rhs_effects) ... ok
+test_nested_relational_and_logical_expressions (test_persona2.SemanticAnalyzerTests.test_nested_relational_and_logical_expressions) ... ok
+test_nested_scope_can_use_external_identifier (test_persona2.SemanticAnalyzerTests.test_nested_scope_can_use_external_identifier) ... ok
+test_numeric_unary_operators (test_persona2.SemanticAnalyzerTests.test_numeric_unary_operators) ... ok
+test_original_ast_is_not_modified (test_persona2.SemanticAnalyzerTests.test_original_ast_is_not_modified) ... ok
+test_output_analyzes_expression_without_changing_values (test_persona2.SemanticAnalyzerTests.test_output_analyzes_expression_without_changing_values) ... ok
+test_output_analyzes_relational_and_logical_expression (test_persona2.SemanticAnalyzerTests.test_output_analyzes_relational_and_logical_expression) ... ok
+test_output_call_keeps_explicit_unsupported_state_and_side_effects (test_persona2.SemanticAnalyzerTests.test_output_call_keeps_explicit_unsupported_state_and_side_effects) ... ok
+test_output_propagates_expression_error (test_persona2.SemanticAnalyzerTests.test_output_propagates_expression_error) ... ok
+test_parenthesized_input_invalidates_only_its_targets (test_persona2.SemanticAnalyzerTests.test_parenthesized_input_invalidates_only_its_targets) ... ok
+test_parenthesized_input_resolves_and_invalidates_target (test_persona2.SemanticAnalyzerTests.test_parenthesized_input_resolves_and_invalidates_target) ... ok
+test_pending_function_call_does_not_treat_callee_as_variable (test_persona2.SemanticAnalyzerTests.test_pending_function_call_does_not_treat_callee_as_variable) ... ok
+test_power_outside_real_domain_is_rejected (test_persona2.SemanticAnalyzerTests.test_power_outside_real_domain_is_rejected) ... ok
+test_prefix_and_postfix_updates_preserve_form_and_value (test_persona2.SemanticAnalyzerTests.test_prefix_and_postfix_updates_preserve_form_and_value) ... FAIL
+test_prefix_increment_can_supply_expression_value (test_persona2.SemanticAnalyzerTests.test_prefix_increment_can_supply_expression_value) ... ok
+test_real_and_mixed_arithmetic (test_persona2.SemanticAnalyzerTests.test_real_and_mixed_arithmetic) ... ok
+test_real_to_int_assignment_reports_invalid_conversion (test_persona2.SemanticAnalyzerTests.test_real_to_int_assignment_reports_invalid_conversion) ... ok
+test_regression_fix_analyses_do_not_share_state (test_persona2.SemanticAnalyzerTests.test_regression_fix_analyses_do_not_share_state) ... ok
+test_regression_fixes_preserve_original_ast (test_persona2.SemanticAnalyzerTests.test_regression_fixes_preserve_original_ast) ... ok
+test_semantic_diagnostics_preserve_source_locations (test_persona2.SemanticAnalyzerTests.test_semantic_diagnostics_preserve_source_locations) ... ok
+test_semantic_error_inside_branch_is_reported (test_persona2.SemanticAnalyzerTests.test_semantic_error_inside_branch_is_reported) ... ok
+test_shift_input_supports_multiple_targets (test_persona2.SemanticAnalyzerTests.test_shift_input_supports_multiple_targets) ... ok
+test_shift_output_analyzes_all_expressions (test_persona2.SemanticAnalyzerTests.test_shift_output_analyzes_all_expressions) ... ok
+test_short_circuit_controls_unknown_function_side_effects (test_persona2.SemanticAnalyzerTests.test_short_circuit_controls_unknown_function_side_effects) ... ok
+test_short_circuit_handles_decrement_side_effects (test_persona2.SemanticAnalyzerTests.test_short_circuit_handles_decrement_side_effects) ... ok
+test_short_circuit_side_effects_remain_correct_in_if_and_while (test_persona2.SemanticAnalyzerTests.test_short_circuit_side_effects_remain_correct_in_if_and_while) ... ok
+test_string_equality_is_supported (test_persona2.SemanticAnalyzerTests.test_string_equality_is_supported) ... ok
+test_structural_nodes_are_visited_with_scopes (test_persona2.SemanticAnalyzerTests.test_structural_nodes_are_visited_with_scopes) ... ok
+test_undeclared_identifier_in_condition_has_no_secondary_error (test_persona2.SemanticAnalyzerTests.test_undeclared_identifier_in_condition_has_no_secondary_error) ... ok
+test_undeclared_operand_does_not_create_operator_or_assignment_errors (test_persona2.SemanticAnalyzerTests.test_undeclared_operand_does_not_create_operator_or_assignment_errors) ... ok
+test_unknown_identifier_value_does_not_fake_constant_result (test_persona2.SemanticAnalyzerTests.test_unknown_identifier_value_does_not_fake_constant_result) ... ok
+test_unsupported_expression_is_pending_without_false_type_error (test_persona2.SemanticAnalyzerTests.test_unsupported_expression_is_pending_without_false_type_error) ... ok
+test_unsupported_nodes_are_reported_and_traversed (test_persona2.SemanticAnalyzerTests.test_unsupported_nodes_are_reported_and_traversed) ... ok
+test_updates_in_post_test_loops_are_flow_conservative (test_persona2.SemanticAnalyzerTests.test_updates_in_post_test_loops_are_flow_conservative) ... ok
+test_valid_integer_and_real_powers_remain_constant (test_persona2.SemanticAnalyzerTests.test_valid_integer_and_real_powers_remain_constant) ... ok
+test_valid_literal_and_identifier_assignments (test_persona2.SemanticAnalyzerTests.test_valid_literal_and_identifier_assignments) ... ok
+test_values_are_invalidated_after_control_flow (test_persona2.SemanticAnalyzerTests.test_values_are_invalidated_after_control_flow) ... ok
+test_while_do_end_variant_is_supported (test_persona2.SemanticAnalyzerTests.test_while_do_end_variant_is_supported) ... ok
+test_while_rejects_non_boolean_condition (test_persona2.SemanticAnalyzerTests.test_while_rejects_non_boolean_condition) ... ok
+test_while_with_braces_and_valid_condition (test_persona2.SemanticAnalyzerTests.test_while_with_braces_and_valid_condition) ... ok
+test_while_with_single_statement_body_is_supported (test_persona2.SemanticAnalyzerTests.test_while_with_single_statement_body_is_supported) ... ERROR
+test_consecutive_analyses_clear_previous_results (test_semantic_integration.SemanticIDEIntegrationTests.test_consecutive_analyses_clear_previous_results) ... ok
+test_lexical_and_syntax_errors_stop_later_phases (test_semantic_integration.SemanticIDEIntegrationTests.test_lexical_and_syntax_errors_stop_later_phases) ... ok
+test_multiple_semantic_errors_are_preserved (test_semantic_integration.SemanticIDEIntegrationTests.test_multiple_semantic_errors_are_preserved) ... ok
+test_semantic_diagnostics_are_displayed_by_the_real_analyzer (test_semantic_integration.SemanticIDEIntegrationTests.test_semantic_diagnostics_are_displayed_by_the_real_analyzer) ... ok
+test_valid_conversion_and_constant_value_reach_the_views (test_semantic_integration.SemanticIDEIntegrationTests.test_valid_conversion_and_constant_value_reach_the_views) ... FAIL
+test_valid_program_displays_real_semantic_results (test_semantic_integration.SemanticIDEIntegrationTests.test_valid_program_displays_real_semantic_results) ... FAIL
+
+======================================================================
+ERROR: test_while_with_single_statement_body_is_supported (test_persona2.SemanticAnalyzerTests.test_while_with_single_statement_body_is_supported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\test_persona2.py", line 595, in test_while_with_single_statement_body_is_supported
+    _, result = analyze_source(
+                ~~~~~~~~~~~~~~^
+        "main { int value = 0; while (value < 3) value = value + 1; }"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\test_persona2.py", line 30, in analyze_source
+    ast = Parser(tokens).parse()
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\core\parser.py", line 257, in parse
+    root.add_child(self.statement())
+                   ~~~~~~~~~~~~~~^^
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\core\parser.py", line 295, in statement
+    return self.main_statement()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\core\parser.py", line 409, in main_statement
+    node.add_child(self.block())
+                   ~~~~~~~~~~^^
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\core\parser.py", line 435, in block
+    node.add_child(self.statement())
+                   ~~~~~~~~~~~~~~^^
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\core\parser.py", line 325, in statement
+    return self.while_statement()
+           ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\core\parser.py", line 863, in while_statement
+    body = self.parse_until({TokenType.END}, "CUERPO")
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\core\parser.py", line 455, in parse_until
+    node.add_child(self.statement())
+                   ~~~~~~~~~~~~~~^^
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\core\parser.py", line 353, in statement
+    raise SyntaxErrorCompiler(
+    ...<7 lines>...
+    )
+core.syntax_error.SyntaxErrorCompiler: Error sint�ctico en l�nea 1, columna 60: Se esperaba una sentencia v�lida. Token encontrado: RBRACE '}'. Se esperaba: declaraci�n, asignaci�n, if, while, do, cin, cout, main o bloque.
+
+======================================================================
+FAIL: test_declared_and_undeclared_identifier_usage (test_persona2.SemanticAnalyzerTests.test_declared_and_undeclared_identifier_usage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\test_persona2.py", line 124, in test_declared_and_undeclared_identifier_usage
+    self.assertEqual(symbol["lines"], [2, 3, 4])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [2, 3, 3, 4] != [2, 3, 4]
+
+First differing element 2:
+3
+4
+
+First list contains 1 additional elements.
+First extra element 3:
+4
+
+- [2, 3, 3, 4]
+?        ---
+
++ [2, 3, 4]
+
+======================================================================
+FAIL: test_integer_division_produces_real_and_records_promotions (test_persona2.SemanticAnalyzerTests.test_integer_division_produces_real_and_records_promotions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\test_persona2.py", line 291, in test_integer_division_produces_real_and_records_promotions
+    self.assertEqual(division.get_annotation("type"), "real")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'int' != 'real'
+- int
++ real
+
+
+======================================================================
+FAIL: test_multiline_prefix_and_postfix_updates_preserve_form (test_persona2.SemanticAnalyzerTests.test_multiline_prefix_and_postfix_updates_preserve_form)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\test_persona2.py", line 1215, in test_multiline_prefix_and_postfix_updates_preserve_form
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [update.get_annotation("value") for update in updates],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        [1, 3, 2, 2],
+        ^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [2, 2, 2, 2] != [1, 3, 2, 2]
+
+First differing element 0:
+2
+1
+
+- [2, 2, 2, 2]
++ [1, 3, 2, 2]
+
+======================================================================
+FAIL: test_prefix_and_postfix_updates_preserve_form_and_value (test_persona2.SemanticAnalyzerTests.test_prefix_and_postfix_updates_preserve_form_and_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\test_persona2.py", line 819, in test_prefix_and_postfix_updates_preserve_form_and_value
+    self.assertEqual([node.get_annotation("value") for node in updates], [3, 3])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [4, 3] != [3, 3]
+
+First differing element 0:
+4
+3
+
+- [4, 3]
+?  ^
+
++ [3, 3]
+?  ^
+
+
+======================================================================
+FAIL: test_valid_conversion_and_constant_value_reach_the_views (test_semantic_integration.SemanticIDEIntegrationTests.test_valid_conversion_and_constant_value_reach_the_views)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\test_semantic_integration.py", line 105, in test_valid_conversion_and_constant_value_reach_the_views
+    self.assertIn("int -> real", semantic_output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'int -> real' not found in 'An�lisis sem�ntico correcto.\n\n'
+
+======================================================================
+FAIL: test_valid_program_displays_real_semantic_results (test_semantic_integration.SemanticIDEIntegrationTests.test_valid_program_displays_real_semantic_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\heral\Documents\Culturauaapp\MyCompiler\IDE\test_semantic_integration.py", line 61, in test_valid_program_displays_real_semantic_results
+    self.assertIn("PROGRAMA", semantic_output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PROGRAMA' not found in 'An�lisis sem�ntico correcto.\n\n'
+
+----------------------------------------------------------------------
+Ran 103 tests in 0.217s
+
+FAILED (failures=6, errors=1)

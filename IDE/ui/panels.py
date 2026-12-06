@@ -44,6 +44,7 @@ class Panels:
         self.semantico = self._make_semantic_tab(self.results_notebook, "Semántico")
 
         self.intermedio = self._make_readonly_tab(self.results_notebook, "Intermedio")
+        self.codigo_tm = self._make_readonly_tab(self.results_notebook, "Código TM")
         self.simbolos = self._make_readonly_tab(self.results_notebook, "Símbolos")
 
         # --- errores y ejecución (abajo)
