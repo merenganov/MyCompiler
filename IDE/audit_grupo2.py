@@ -12,7 +12,7 @@ SAMPLES = BASE / "samples" / "grupo2"
 OUT = BASE / "outputs" / "auditoria_grupo2"
 CASES = {
     "ejercicio_01_promedio": ("24680 10 8.5 9.5 7 5", "24680\n8"),
-    "ejercicio_02_temperatura": ("40", "50"),
+    "ejercicio_02_temperatura": ("90", "62.5"),
     "ejercicio_03_impuestos": ("501", "236.5\n737.5"),
     "ejercicio_04_llamadas": ("3 1 2 2 4 3 9", "7.59\n1.68\n0\n9.27"),
     "ejercicio_05_vinos": (

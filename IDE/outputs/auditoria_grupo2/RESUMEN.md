@@ -17,10 +17,10 @@ Cada caso vuelve a leer el `.txt` fuente, ejecuta lexer, parser, analizador sem�
 - Fuente recompilada: `IDE/samples/grupo2/ejercicio_02_temperatura.txt`.
 - Léxico: PASS; sintaxis: PASS; semántica: PASS; AST validado: PASS.
 - Tabla de símbolos serializada: `ejercicio_02_temperatura.symbols.json` (2 símbolos).
-- Código TM: PASS (25 instrucciones emitidas). Código intermedio `.ci`: PASS.
-- Datos alternativos: `40`.
-- Salida esperada/obtenida: `50`.
-- Ejecución del archivo guardado `.tm`: PASS (25 pasos).
+- Código TM: PASS (42 instrucciones emitidas). Código intermedio `.ci`: PASS.
+- Datos alternativos: `90`.
+- Salida esperada/obtenida: `62.5`.
+- Ejecución del archivo guardado `.tm`: PASS (34 pasos).
 
 ## ejercicio_03_impuestos
 

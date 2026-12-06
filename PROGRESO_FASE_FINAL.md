@@ -8,11 +8,11 @@ Actualizado: 6 de diciembre de 2026. Rama local: `compiladorfinal`.
 - Se implementaron el emisor TM, generador general TM, generador CI de tres direcciones y simulador integrado en `IDE/core/`. La interfaz permite inspeccionar “Intermedio” y “Código TM” por separado y ejecutar el `.tm` generado a partir del texto actual.
 - Se añadieron los cinco programas de Grupo 2, entradas y resultados de referencia, pruebas de backend y scripts para regenerar artefactos.
 - Se hizo segunda compilación independiente desde cada fuente, recorriendo lexer, parser, análisis semántico, AST, tabla de símbolos, generación `.tm`/`.ci` y ejecución de los `.tm` guardados. Los cinco casos pasaron con datos alternativos; ver `IDE/outputs/auditoria_grupo2/RESUMEN.md`.
-- Se probó la GUI Tkinter real. Los cinco programas se cargaron desde el selector y se ejecutaron sucesivamente con entradas alternativas. Los botones y paneles de análisis se inspeccionaron directamente con los ejercicios 1 y 5; en los cinco el botón de ejecución recompiló el fuente actual y ejecutó su TM.
+- Se probó la GUI Tkinter real con los cinco programas en la ronda anterior. En este cierre se observó desde la GUI un error léxico al introducir `@`; el automatizador no permitió completar desde pantalla los demás errores ni los casos de temperatura. La invalidación por cambios de fuente y compilación incorrecta sí está cubierta por la prueba del backend.
 - Se corrigió `anioMaximo` de real a entero en el fuente de vinos, ya que almacena un año. La salida del simulador C de referencia pasó de año escalado a `2026`.
 - Se compiló el fuente `TM.C` del ZIP con GCC y se ejecutaron los cinco `.tm`; los archivos usan instrucciones estándar. El ejecutable DOS original no inicia en Windows actual (WinError 216).
 - `python -m py_compile ...`: aprobado.
-- `python -m unittest test_tm_backend -v`: 13 pruebas aprobadas.
+- `python -m unittest test_tm_backend -v`: 14 pruebas aprobadas, incluida la selección del ejercicio 2 y sus cinco entradas requeridas.
 - `python build_grupo2_examples.py`: cinco programas aprobados desde sus `.tm` guardados.
 - `python test_persona1.py`: finalizó con código 0.
 
@@ -24,10 +24,10 @@ Actualizado: 6 de diciembre de 2026. Rama local: `compiladorfinal`.
 
 ## Limitaciones y asuntos para presentar
 
-- La regla general de clase etiqueta 2 y 3 como selectivos; el problema 2 solo da una fórmula matemática. Se implementó literalmente y se reporta el requisito estructural como parcial, sin inventar una condición.
+- El ejercicio 2 ahora valida `sonidos >= 0` con `if/else`, calcula la fórmula en la rama válida y emite `-1` como centinela numérico en la rama inválida. El TM contiene saltos condicionales reales.
 - El punto fijo usa escala 1000 y precisión de hasta tres decimales. El simulador integrado interpreta anotaciones en comentarios para mostrar decimales; el `TM.C` original los ignora y muestra enteros escalados. El `.tm` contiene solo instrucciones estándares.
 - El diálogo de ejecución cuenta instrucciones de entrada `IN` estáticas. Para los ejercicios repetitivos 4 y 5 se probó que acepta listas más largas separadas por comas y consume todos los valores durante los ciclos.
-- En la GUI se observaron las paletas oscura y clara y los números de línea. Se probó el error de ejecución por datos insuficientes. No se provocó un error de análisis visual; los pasos manuales están indicados en el informe de auditoría. La ventana quedó en tema claro.
+- La GUI muestra un error léxico provocado en el cierre y ya se había comprobado una falla de ejecución por datos insuficientes. Queda pendiente la evidencia visual de error semántico y los casos de temperatura y el rechazo de TM obsoleto; los tests automatizados cubren invalidación ante fuente válida modificada y ante compilaciones léxica, sintáctica y semánticamente incorrectas.
 
 ## Estado del repositorio
 

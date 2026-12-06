@@ -33,7 +33,7 @@ Los ejemplos se guardan en `IDE/samples/grupo2/`. Cada ejercicio incluye `.txt`,
 | Ejercicio | Léxico | Sintaxis | Semántica | Generación TM | Ejecución TM | Resultado |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1. Promedio | OK | OK | OK | OK | OK | Matrícula 123456; promedio 86 |
-| 2. Temperatura | OK | OK | OK | OK | OK | 45 °F para 20 sonidos/minuto |
+| 2. Temperatura | OK | OK | OK | OK | OK | `80→60`, `100→65`, `90→62.5`, `0→40`; `−5→−1` |
 | 3. Impuestos | OK | OK | OK | OK | OK | Impuesto 286; total 886 para precio 600 |
 | 4. Llamadas | OK | OK | OK | OK | OK | 10.62, 2.16, 0, 0; total 12.78 |
 | 5. Vinos | OK | OK | OK | OK | OK | Totales por año y tipo; máximo tipo 2 en 2023 con 350 L |
@@ -42,7 +42,7 @@ Los resultados de la tabla se obtuvieron ejecutando los `.tm` guardados. Los pro
 
 ## Pruebas y regresiones
 
-- `python -m unittest test_tm_backend -v`: 13 pruebas aprobadas; incluye 34 casos de programas generales y escenarios específicos para los cinco ejercicios, límites de impuestos, años con cero producción, empate máximo, datos decimales y 51 llamadas locales.
+- `python -m unittest test_tm_backend -v`: 14 pruebas aprobadas; incluye 34 casos de programas generales y escenarios específicos para los cinco ejercicios, límites de impuestos, años con cero producción, empate máximo, datos decimales y 51 llamadas locales.
 - `python build_grupo2_examples.py`: cinco ejemplos aprobados desde los archivos `.tm`.
 - `python -m py_compile ...`: módulos compilados sin errores de sintaxis.
 - `python test_persona1.py`: código de salida 0.
@@ -50,7 +50,7 @@ Los resultados de la tabla se obtuvieron ejecutando los `.tm` guardados. Los pro
 
 ## Interfaz y evidencia de segunda fase
 
-La ventana real `IDE/main.py` cargó y ejecutó los cinco fuentes de Grupo 2 sucesivamente mediante el selector nativo. Los controles y vistas de análisis (editor numerado, léxico, sintáctico, semántico, AST/árboles, tabla, CI, TM) se inspeccionaron con los ejercicios 1 y 5; los cinco botones de ejecución recompilaron su fuente y ejecutaron el TM nuevo. Resultados GUI: promedio `24680, 8` (47 pasos), temperatura `50` (25), impuestos `236.5, 737.5` (42), llamadas `7.59, 1.68, 0, 9.27` (205), vinos diez salidas esperadas (241). Se comprobó error TM por entradas insuficientes y se alternó a tema claro, donde quedó la ventana. Después de cargar otra fuente, hay que volver a pulsar los botones de análisis para renovar esos paneles. No se provocó un error léxico/sintáctico/semántico en GUI ni se guardaron capturas; pasos de recuperación manual y límites están en `AUDITORIA_FASE2.md`.
+La ventana real `IDE/main.py` cargó y ejecutó los cinco fuentes de Grupo 2 sucesivamente mediante el selector nativo. Los controles y vistas de análisis (editor numerado, léxico, sintáctico, semántico, AST/árboles, tabla, CI, TM) se inspeccionaron con los ejercicios 1 y 5; los cinco botones de ejecución recompilaron su fuente y ejecutaron el TM nuevo. Resultados GUI: promedio `24680, 8` (47 pasos), temperatura `50` (25), impuestos `236.5, 737.5` (42), llamadas `7.59, 1.68, 0, 9.27` (205), vinos diez salidas esperadas (241). Se comprobó error TM por entradas insuficientes y se alternó a tema claro, donde quedó la ventana. Después de cargar otra fuente, hay que volver a pulsar los botones de análisis para renovar esos paneles. En este cierre se provocó y observó un error léxico (`@`) desde el editor. También se había observado en GUI un error de ejecución por entradas insuficientes. Queda pendiente la evidencia visual del error semántico y del rechazo de TM obsoleto; las pruebas automatizadas cubren fallos léxicos, sintácticos y semánticos y la invalidación de archivos. No se guardaron capturas.
 
 ## Cómo probar los ejemplos
 
@@ -58,8 +58,8 @@ Desde `IDE/`, ejecutar `python build_grupo2_examples.py` para regenerar archivos
 
 ## Pendientes y limitaciones
 
-- La instrucción general de clase pide ejercicio 2 selectivo, pero la fórmula de temperatura no contiene una condición; se reporta cumplimiento estructural parcial.
+- El ejercicio 2 implementa la estructura selectiva solicitada con validación `sonidos >= 0`; la rama inválida imprime el centinela `-1`, dado que `cout` no admite texto en el lenguaje.
 - El simulador C original usa I/O entero y no lee los comentarios de punto fijo. Se validó la ejecución TM estándar con `TM.C` compilado; sus salidas reales aparecen en bruto con escala 1000. El ejecutable DOS original no arranca en Windows actual.
-- La escala real conserva hasta tres decimales y algunas operaciones truncan. El runner Python usa enteros de precisión arbitraria; el C de referencia emplea `int` de rango finito.
+- La escala real conserva hasta tres decimales y algunas operaciones truncan. Para el ejercicio 2, el TM C original produjo valores crudos 60000, 65000, 62500 y 40000 para los casos válidos; −5 produjo el entero −1. El runner Python usa enteros de precisión arbitraria; el C de referencia emplea `int` de rango finito.
 - Permanecen 6 fallas y 1 error preexistentes en pruebas semánticas/integración. La causa raíz y el alcance de cada una se enumeran en `AUDITORIA_FASE2.md`. No se alteraron parser ni analizador en esta segunda fase.
 - No se hizo push ni merge; la rama `compiladorfinal` y los recursos/backups se conservaron. Para la revisión, seguir `GUIA_DEMOSTRACION_GRUPO2.md`.

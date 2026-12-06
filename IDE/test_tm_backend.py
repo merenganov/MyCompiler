@@ -81,7 +81,7 @@ class TinyMachineBackendTests(unittest.TestCase):
         samples = Path(__file__).parent / "samples" / "grupo2"
         cases = [
             ("ejercicio_01_promedio", "123456 80.5 90 100 70 89.5", "123456\n86"),
-            ("ejercicio_02_temperatura", "20", "45"),
+            ("ejercicio_02_temperatura", "80", "60"),
             ("ejercicio_03_impuestos", "600", "286\n886"),
             ("ejercicio_04_llamadas", "4 1 4 2 5 3 3 3 8",
              "10.62\n2.16\n0\n0\n12.78"),
@@ -97,6 +97,23 @@ class TinyMachineBackendTests(unittest.TestCase):
                 output, _ = TMRunner().run_file(samples / f"{name}.tm", raw_inputs.split())
                 self.assertEqual(output, expected)
                 self.assertIn("HALT", tm)
+
+    def test_temperature_selects_valid_inputs_and_rejects_negative(self):
+        source = (Path(__file__).parent / "samples" / "grupo2" /
+                  "ejercicio_02_temperatura.txt").read_text(encoding="utf-8")
+        semantic = compile_source(source)
+        tm = CodeGenerator(semantic.symbol_table).generate(semantic.annotated_ast)
+        self.assertRegex(tm, r"\bJGE\b")
+        self.assertRegex(tm, r"\bJEQ\b")
+        ci = IntermediateCodeGenerator().generate(semantic.annotated_ast)
+        self.assertIn("ifFalse", ci)
+        self.assertIn("goto L", ci)
+        cases = [("80", "60"), ("100", "65"), ("90", "62.5"),
+                 ("0", "40"), ("-5", "-1")]
+        for raw_input, expected in cases:
+            with self.subTest(sonidos=raw_input):
+                output, _ = TMRunner().run(tm, (raw_input,))
+                self.assertEqual(output, expected)
 
     def test_first_fifty_local_calls_are_free(self):
         source = (Path(__file__).parent / "samples" / "grupo2" /
@@ -178,11 +195,28 @@ class TinyMachineBackendTests(unittest.TestCase):
             window._ui_run()
             self.assertIn("14", window.panels.values[window.panels.exec_out])
 
-            window.text_area.source = "main { missing=1; }"
-            self.assertIsNone(window._compile_backend())
-            self.assertFalse(Path(tm_path).exists())
-            self.assertFalse(Path(ci_path).exists())
-            self.assertNotIn("HALT", window.panels.values[window.panels.codigo_tm])
+            # A changed, still-valid source must replace the previous TM.
+            window.text_area.source = "main { int value=8; cout(value); }"
+            window._ui_run()
+            self.assertIn("8", window.panels.values[window.panels.exec_out])
+            self.assertNotIn("14", window.panels.values[window.panels.exec_out])
+
+            # Lexical, syntax, and semantic failures all invalidate persisted code.
+            for invalid_source in (
+                "main { int x=@; }",
+                "main { int x=; }",
+                "main { missing=1; }",
+            ):
+                with self.subTest(source=invalid_source):
+                    window.text_area.source = invalid_source
+                    window._ui_run()
+                    self.assertFalse(Path(tm_path).exists())
+                    self.assertFalse(Path(ci_path).exists())
+                    self.assertNotIn("14", window.panels.values[window.panels.exec_out])
+                    self.assertNotIn("8", window.panels.values[window.panels.exec_out])
+                    self.assertIn("falló la compilación actual",
+                                  window.panels.values[window.panels.exec_out])
+                    self.assertNotIn("HALT", window.panels.values[window.panels.codigo_tm])
         finally:
             Path(tm_path).unlink(missing_ok=True)
             Path(ci_path).unlink(missing_ok=True)

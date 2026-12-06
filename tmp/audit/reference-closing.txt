@@ -1,0 +1,84 @@
+ejercicio_01_promedio exit 0 out ['Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: OUT instruction prints: 24680', '8000'] expected ['24680', '8000']
+TM  simulation (enter h for help)...
+Enter command: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: OUT instruction prints: 24680
+OUT instruction prints: 8000
+HALT: 0,0,0
+Halted
+Enter command: Simulation done.
+ 
+ejercicio_02_temperatura exit 0 out ['Enter value for IN instruction: OUT instruction prints: 62500'] expected ['62500']
+TM  simulation (enter h for help)...
+Enter command: Enter value for IN instruction: OUT instruction prints: 62500
+HALT: 0,0,0
+Halted
+Enter command: Simulation done.
+ 
+ejercicio_03_impuestos exit 0 out ['Enter value for IN instruction: OUT instruction prints: 236500', '737500'] expected ['236500', '737500']
+TM  simulation (enter h for help)...
+Enter command: Enter value for IN instruction: OUT instruction prints: 236500
+OUT instruction prints: 737500
+HALT: 0,0,0
+Halted
+Enter command: Simulation done.
+ 
+ejercicio_04_llamadas exit 0 out ['Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: OUT instruction prints: 7590', 'Enter value for IN instruction: OUT instruction prints: 1680', 'Enter value for IN instruction: OUT instruction prints: 0', '9270'] expected ['7590', '1680', '0', '9270']
+TM  simulation (enter h for help)...
+Enter command: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: OUT instruction prints: 7590
+Enter value for IN instruction: Enter value for IN instruction: OUT instruction prints: 1680
+Enter value for IN instruction: Enter value for IN instruction: OUT instruction prints: 0
+OUT instruction prints: 9270
+HALT: 0,0,0
+Halted
+Enter command: Simulation done.
+ 
+ejercicio_05_vinos exit 0 out ['Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: OUT instruction prints: 40000', '2025', 'Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: OUT instruction prints: 65000', '25000', '50000', '8000', '9000', '13000', '2026', '30000'] expected ['40000', '2025', '65000', '25000', '50000', '8000', '9000', '13000', '2026', '30000']
+TM  simulation (enter h for help)...
+Enter command: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: OUT instruction prints: 40000
+OUT instruction prints: 2025
+Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: Enter value for IN instruction: OUT instruction prints: 65000
+OUT instruction prints: 25000
+OUT instruction prints: 50000
+OUT instruction prints: 8000
+OUT instruction prints: 9000
+OUT instruction prints: 13000
+OUT instruction prints: 2026
+OUT instruction prints: 30000
+HALT: 0,0,0
+Halted
+Enter command: Simulation done.
+ 
+temperatura C 80 exit 0 out ['Enter value for IN instruction: OUT instruction prints: 60000'] expected [60000]
+TM  simulation (enter h for help)...
+Enter command: Enter value for IN instruction: OUT instruction prints: 60000
+HALT: 0,0,0
+Halted
+Enter command: Simulation done.
+ 
+temperatura C 100 exit 0 out ['Enter value for IN instruction: OUT instruction prints: 65000'] expected [65000]
+TM  simulation (enter h for help)...
+Enter command: Enter value for IN instruction: OUT instruction prints: 65000
+HALT: 0,0,0
+Halted
+Enter command: Simulation done.
+ 
+temperatura C 90 exit 0 out ['Enter value for IN instruction: OUT instruction prints: 62500'] expected [62500]
+TM  simulation (enter h for help)...
+Enter command: Enter value for IN instruction: OUT instruction prints: 62500
+HALT: 0,0,0
+Halted
+Enter command: Simulation done.
+ 
+temperatura C 0 exit 0 out ['Enter value for IN instruction: OUT instruction prints: 40000'] expected [40000]
+TM  simulation (enter h for help)...
+Enter command: Enter value for IN instruction: OUT instruction prints: 40000
+HALT: 0,0,0
+Halted
+Enter command: Simulation done.
+ 
+temperatura C -5 exit 0 out ['Enter value for IN instruction: OUT instruction prints: -1'] expected [-1]
+TM  simulation (enter h for help)...
+Enter command: Enter value for IN instruction: OUT instruction prints: -1
+HALT: 0,0,0
+Halted
+Enter command: Simulation done.
+ 

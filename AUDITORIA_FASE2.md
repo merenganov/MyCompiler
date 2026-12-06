@@ -4,11 +4,11 @@ Fecha: 6 de diciembre de 2026. Rama verificada: `compiladorfinal`.
 
 ## Dictamen
 
-El flujo de compilación TM está listo para una revisión académica controlada: se recompilaron los cinco fuentes, se generaron `.tm` y `.ci` desde sus AST semánticos y se ejecutaron los `.tm` guardados tanto con el simulador integrado como con una compilación local del `TM.C` original. Además, se cargaron y ejecutaron los cinco ejemplos en la GUI real. Las limitaciones conocidas son la precisión fija de tres decimales, el rango entero de la TM C original y la discrepancia estructural del ejercicio 2: la instrucción de clase lo clasifica como selectivo aunque su fórmula no requiere una decisión.
+El flujo de compilación TM está listo para una revisión académica controlada: se recompilaron los cinco fuentes, se generaron `.tm` y `.ci` desde sus AST semánticos y se ejecutaron los `.tm` guardados tanto con el simulador integrado como con una compilación local del `TM.C` original. Además, se cargaron y ejecutaron los cinco ejemplos en la GUI real. Las limitaciones conocidas son la precisión fija de tres decimales y el rango entero de la TM C original. En el cierre se añadió al ejercicio 2 la selección solicitada: valida `sonidos >= 0`; la rama inválida usa `-1` como centinela numérico.
 
 No se modificaron el parser ni el analizador semántico durante esta fase. Se corrigió únicamente el tipo de `anioMaximo` en el ejemplo de vinos, que era un error real: el año se trataba como `real` y el simulador C imprimía `2026000` en vez de `2026`.
 
-## 1. Auditoría de las 103 pruebas semánticas
+## 1. Auditoría de las 103 pruebas semánticas preexistentes
 
 La ejecución de `python -m unittest test_persona2 test_semantic_integration -v` tiene 6 fallas y 1 error. El registro completo del comando está en `tmp/audit/existing-tests.txt`. Son las mismas discrepancias conocidas en la línea base y no se cambiaron pruebas para obtener un resultado favorable.
 
@@ -31,24 +31,26 @@ Las dos discrepancias de incrementos y la de división son decisiones semántica
 | Ejercicio | Entrada usada | Salidas observadas (y esperadas) | TM emitido / ejecutado | Resultado |
 | --- | --- | --- | ---: | --- |
 | Promedio | `24680 10 8.5 9.5 7 5` | matrícula `24680`; promedio `8` | 47 / 47 | PASS |
-| Temperatura | `40` | `50` °F | 25 / 25 | PASS |
+| Temperatura | `90` | `62.5` °F | 42 emitidas / 34 ejecutadas | PASS |
 | Impuestos | `501` | impuesto `236.5`; total `737.5` | 93 / 42 | PASS |
 | Llamadas | `3 1 2 2 4 3 9` | `7.59`, `1.68`, `0`; total `9.27` | 148 / 205 | PASS |
 | Vinos | `2 2025 10 20 0 4 6 2026 15 30 8 5 7` | anuales `40`,`65`; tipo 2 máximo `2025`, `20`; totales por tipo `25`,`50`,`8`,`9`,`13`; año sin tipo 3 `2026` | 142 / 241 | PASS |
 
 Evidencia reproducible por ejercicio: `IDE/outputs/auditoria_grupo2/ejercicio_0X_*.{source.txt,symbols.json,in,tm,ci,result.txt}` y `IDE/outputs/auditoria_grupo2/RESUMEN.md`. La prueba de referencia preexistente usa otros datos y queda conservada bajo `IDE/samples/grupo2/`.
 
+Para el ejercicio 2 también se probaron `80→60`, `100→65`, `90→62.5`, `0→40` y `−5→−1`. El archivo TM incluye saltos condicionales `JGE`/`JEQ`; su CI incluye `ifFalse` y una etiqueta de salto. El centinela `−1` es el mecanismo de entrada inválida que admite el lenguaje, cuyo `cout` soporta valores numéricos pero no cadenas.
+
 ### Estructuras solicitadas por la docente
 
 | Ejercicio | Requisito de clase | Estructura efectiva | Dictamen |
 | --- | --- | --- | --- |
 | 1 | Secuencial | Lecturas, suma/promedio, impresión | Cumplido |
-| 2 | Selectivo | Fórmula directa `T = N/4 + 40`, sin condición en el problema | Parcial: cálculo correcto, pero el texto del problema no da una selección que se pueda implementar con sentido. |
+| 2 | Selectivo | `if/else`: acepta `N >= 0`, calcula `N/4+40`; si no, imprime `-1` | Cumplido: condición de validación explícita y ramas reales en CI y TM. |
 | 3 | Selectivo | `if/else` anidados para los tramos $20/$40 y umbral >$500 | Cumplido |
 | 4 | Repetitivo | `while` sobre llamadas y selección por tipo/duración | Cumplido |
 | 5 | Repetitivo | `while` sobre años más selección del máximo y vino tipo 3 en cero | Cumplido |
 
-No se añadió una condición artificial al ejercicio 2 solo para etiquetarlo como selectivo; conviene explicar esta contradicción en la revisión.
+La condición aplicada valida el dominio físico de la entrada (conteo de sonidos no negativo), y además satisface la estructura selectiva indicada por la docente.
 
 ## 3. Compatibilidad con la TM de referencia
 
@@ -65,7 +67,7 @@ El `TM.EXE` dentro del ZIP original es un ejecutable DOS de 16 bits que Windows 
 | Entrada/salida C | `IN`/`OUT` conservan instrucciones estándares. Comentarios anotan el tipo real, pero el C original los ignora. Para `real`, introducir el entero escalado por 1000 en el C y dividir su salida entre 1000; por ejemplo, 8.5 se introduce como 8500 y una salida cruda 737500 representa 737.5. Los enteros se ingresan directamente. |
 | Desbordamiento | El runner Python usa enteros de precisión arbitraria, pero la TM C compila con `int` de 32 bits en esta máquina; multiplicaciones/desplazamientos grandes pueden desbordar o cambiar signo en el simulador C. Los cinco casos probados quedan en rango. No se agregó protección de overflow al generador. |
 
-Salidas crudas del `TM.C` compilado, a escala donde corresponde: promedio `24680, 8000`; temperatura `50000`; impuestos `236500,737500`; llamadas `7590,1680,0,9270`; vinos `40000,2025,65000,25000,50000,8000,9000,13000,2026,30000`. El simulador integrado muestra las mismas cantidades reales en decimal (`8`, `50`, `236.5`, etc.). Los cinco `.tm` contienen únicamente instrucciones estándar; la parte decimal legible del simulador integrado depende de comentarios de tipo `IN/OUT`, ignorados por el C original.
+Salidas crudas del `TM.C` compilado, a escala donde corresponde: promedio `24680, 8000`; temperatura `60000`, `65000`, `62500`, `40000`, `−1` para entradas `80`, `100`, `90`, `0`, `−5`; impuestos `236500,737500`; llamadas `7590,1680,0,9270`; vinos `40000,2025,65000,25000,50000,8000,9000,13000,2026,30000`. El simulador integrado muestra las mismas cantidades reales en decimal (`8`, `50`, `236.5`, etc.). Los cinco `.tm` contienen únicamente instrucciones estándar; la parte decimal legible del simulador integrado depende de comentarios de tipo `IN/OUT`, ignorados por el C original.
 
 Conclusión: se cumple la compatibilidad de sintaxis y ejecución requerida por el PDF con la máquina estándar; el formato estándar no ofrece por sí mismo formato de I/O decimal. La visualización decimal completa es una extensión del simulador integrado a través de comentarios, no una instrucción TM nueva.
 
@@ -77,7 +79,7 @@ El diálogo informa el número de instrucciones `IN` estáticas (3 para llamadas
 
 Visualmente se comprobaron: carga de fuentes, editor y numeración de líneas, análisis léxico, sintáctico y semántico, árbol sintáctico (ventana emergente), árbol/AST semántico (ventana emergente y anotaciones), tabla de símbolos, código intermedio, instrucciones TM, ejecución, ingreso de entradas y resultados, y compilación sucesiva. Después de cargar otro fuente, los paneles muestran el último resultado hasta que se vuelve a pulsar su acción; el orden recomendado es cargar, pulsar los análisis y luego abrir cada pestaña. El panel de ejecución mostró mensajes de error cuando la entrada fue insuficiente. Se alternó la paleta de oscuro a claro y se confirmó visualmente el cambio; se dejó el IDE en tema claro al terminar. No se capturaron imágenes a disco.
 
-**Pendiente visual específico:** no se provocó manualmente un error léxico/sintáctico/semántico en la GUI; sí se comprobó el error de ejecución por entradas insuficientes. Pasos manuales para ver un error de léxico: iniciar IDE; reemplazar temporalmente el fuente por `main { @ }`; pulsar Léxico y observar el panel de errores; volver a abrir fuente válido seleccionando “No” en el aviso sin guardar. Para devolver el tema oscuro, pulsar “Oscuro/Claro” una vez.
+**Cierre visual:** en esta sesión se introdujo `@` en el editor y el panel léxico mostró los diagnósticos de carácter no cerrado/símbolo no reconocido. En una sesión anterior se había observado la falla de ejecución por datos insuficientes. La automatización no permitió completar el caso semántico, los cinco valores de temperatura ni el rechazo visual de TM obsoleto. Las pruebas automatizadas sí cubren los tres errores de compilación, error por división entre cero y la invalidación de `.tm`/`.ci` tras cambios de fuente o compilación fallida. Estos casos visuales quedan pendientes para una demostración manual reproducible.
 
 ## 5. Inventario y revisión del delta
 
@@ -88,7 +90,7 @@ Visualmente se comprobaron: carga de fuentes, editor y numeración de líneas, a
 | Ejemplos | `IDE/samples/grupo2/ejercicio_0X_*.txt` | Cinco programas fuente y datos de prueba. |
 | Artefactos reproducibles | `.tm`, `.ci`, `.in`, `.expected.txt`, `.result.txt`, `.status.txt` bajo `IDE/samples/grupo2/` y auditoría bajo `IDE/outputs/auditoria_grupo2/` | Código generado, entradas y salidas comparables. |
 | Auditoría/automatización | `IDE/audit_grupo2.py`, `IDE/build_grupo2_examples.py` | Recompila y reconstruye ejemplos desde fuente. |
-| Documentación | `AUDITORIA_FASE2.md`, `GUIA_DEMOSTRACION_GRUPO2.md`, informes de fase | Hallazgos, trazabilidad y demostración. |
+| Documentación | `AUDITORIA_FASE2.md`, `GUIA_DEMOSTRACION_GRUPO2.md`, informes de fase y `IDE/outputs/auditoria_grupo2/CIERRE_GUI.md` | Hallazgos, trazabilidad y evidencia observada. |
 | Generados automáticos | `__pycache__` / `.pyc` tocados durante las pruebas | Ruido de ejecución; no son parte de la solución lógica y deben excluirse del envío. |
 | Recursos/backups | `recursos/tiny-master (1) (1).zip`, `IDE/outputs/backups/ide_window.py.pre-backend.bak` | Preservados sin modificación ni eliminación. |
 
@@ -109,9 +111,9 @@ No se añadieron dependencias: `requirements.txt` permanece vacío. No se recons
 | Criterio de calificación: cada ejercicio se evalúa por separado en generación TM (1 punto) y ejecución (1 punto); la práctica vale 25% | Cumplido y comprobado en cuanto a evidencia técnica | La matriz siguiente separa generación/ejecución para los cinco ejercicios; la ponderación la determina el curso. |
 | Generación TM ejercicio 1 | Cumplido y comprobado | 47 instrucciones; `.tm` de auditoría y pestaña Código TM. |
 | Ejecución TM ejercicio 1 | Cumplido y comprobado | GUI 47 instrucciones, salidas `24680`, `8`. |
-| Generación TM ejercicio 2 | Cumplido y comprobado | 25 instrucciones; `.tm` de auditoría y pestaña Código TM. |
-| Ejecución TM ejercicio 2 | Cumplido y comprobado | GUI 25 instrucciones, salida `50`. |
-| Demostrar estructura selectiva del ejercicio 2, según la instrucción general | Parcialmente cumplido | El texto del problema contiene únicamente la fórmula y no da condición. Cualquier selección sería artificial. |
+| Generación TM ejercicio 2 | Cumplido y comprobado | 42 instrucciones; incluye saltos `JGE`/`JEQ`; `.tm` de auditoría. |
+| Ejecución TM ejercicio 2 | Cumplido y comprobado en runner y TM C | Entradas `80,100,90,0,−5`; salidas integradas `60,65,62.5,40,−1`. GUI visual pendiente. |
+| Demostrar estructura selectiva del ejercicio 2, según la instrucción general | Cumplido | `if/else` valida conteo no negativo y genera saltos condicionales reales. |
 | Generación TM ejercicio 3 | Cumplido y comprobado | 93 instrucciones; `.tm` de auditoría. |
 | Ejecución TM ejercicio 3 | Cumplido y comprobado | GUI 42 pasos, impuesto `236.5` y total `737.5` para `$501`. |
 | Generación TM ejercicio 4 | Cumplido y comprobado | 148 instrucciones; `.tm` de auditoría. |
@@ -125,4 +127,4 @@ No se añadieron dependencias: `requirements.txt` permanece vacío. No se recons
 
 ## Preparación académica
 
-Los cinco programas generan y ejecutan, y el recorrido de GUI ya fue comprobado. Se recomienda llevar el IDE en tema oscuro y comenzar con ejercicio 1. En la defensa, explicar punto fijo si se usa el `TM.EXE` original; explicar también por qué ejercicio 2 es una fórmula secuencial pese a la clasificación general de selectivo. Los pendientes que sí podrían cambiar decisiones de evaluación son el requisito estructural del ejercicio 2, si la docente espera decimal formateado en el simulador C original, y el contrato oficial de `int/int` y postfijo que actualmente discrepa con dos pruebas viejas. No son fallas de los cinco escenarios validados.
+Los cinco programas generan y ejecutan. El ejercicio 2 ya satisface la estructura selectiva y los casos requeridos pasan. En la defensa, explicar el punto fijo si se usa el `TM.EXE` original; el C presenta valores reales escalados por 1000. Las seis fallas y un error del análisis semántico siguen siendo expectativas preexistentes; las discrepancias de división `int/int` y postfijo podrían influir en programas que los utilicen, aunque no afectan los cinco ejercicios. La evidencia visual del error semántico y del TM obsoleto queda pendiente; la invalidación se verifica en pruebas automatizadas.

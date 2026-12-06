@@ -3,4 +3,4 @@ Léxico: OK
 Sintáctico: OK
 Semántico: OK
 Generación TM: OK
-Ejecución TM: 25 instrucciones
+Ejecución TM: 34 instrucciones

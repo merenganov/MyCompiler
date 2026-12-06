@@ -46,7 +46,7 @@ main {
 
 **Salidas esperadas:** `123456`, después `86`.
 
-## Ejercicio 2 — Temperatura del grillo (fórmula directa)
+## Ejercicio 2 — Temperatura del grillo (selectivo)
 
 **Fuente:** `ejercicio_02_temperatura.txt`.
 
@@ -56,18 +56,20 @@ main {
     real temperatura;
 
     cin(sonidos);
-    temperatura = sonidos / 4 + 40;
-    cout(temperatura);
+    if (sonidos >= 0) {
+        temperatura = sonidos / 4 + 40;
+        cout(temperatura);
+    } else {
+        cout(-1);
+    }
 }
 ```
 
-**Qué hace:** aplica `T = N/4 + 40` para transformar los sonidos por minuto en Fahrenheit.
+**Qué hace:** valida con `if/else` que los sonidos por minuto no sean negativos y calcula `T = N/4 + 40`.
 
-**Datos para teclear:** `20`.
+**Datos y salidas observadas:** `80 → 60`, `100 → 65`, `90 → 62.5`, `0 → 40`; `-5 → -1`.
 
-**Salida esperada:** `45` °F.
-
-**Nota sobre estructura:** la instrucción general de clase etiqueta los ejercicios 2 y 3 como selectivos; el problema de temperatura solo define una fórmula y no propone una condición. La versión implementa exactamente la regla escrita, sin añadir una selección artificial. Si la docente pide una selección, explique que el enunciado no define una rama alternativa.
+El valor `-1` es el centinela numérico para indicar entrada inválida; el generador no admite cadenas de texto en `cout`. El TM contiene saltos condicionales (`JGE` y `JEQ`), por lo que la selección existe también en la máquina generada.
 
 ## Ejercicio 3 — Impuesto progresivo (selectivo)
 

@@ -3,6 +3,10 @@ main {
     real temperatura;
 
     cin(sonidos);
-    temperatura = sonidos / 4 + 40;
-    cout(temperatura);
+    if (sonidos >= 0) {
+        temperatura = sonidos / 4 + 40;
+        cout(temperatura);
+    } else {
+        cout(-1);
+    }
 }

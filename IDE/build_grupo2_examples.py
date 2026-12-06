@@ -14,7 +14,7 @@ SAMPLES = Path(__file__).parent / "samples" / "grupo2"
 CASES = {
     "ejercicio_01_promedio": (
         "123456 80.5 90 100 70 89.5", "123456\n86"),
-    "ejercicio_02_temperatura": ("20", "45"),
+    "ejercicio_02_temperatura": ("80", "60"),
     "ejercicio_03_impuestos": ("600", "286\n886"),
     "ejercicio_04_llamadas": (
         "4 1 4 2 5 3 3 3 8", "10.62\n2.16\n0\n0\n12.78"),
