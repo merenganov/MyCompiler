@@ -10,9 +10,9 @@ ifFalse t1 goto L2
 print_text "------------------------------"
 print_text "Numero de llamada: "
 print numero
-print_text "1. Internacional\\n"
-print_text "2. Nacional\\n"
-print_text "3. Local\\n"
+print_text "1. Internacional"
+print_text "2. Nacional"
+print_text "3. Local"
 print_text "Seleccione el tipo de llamada: "
 read tipo
 print_text "Ingrese la duracion en minutos: "

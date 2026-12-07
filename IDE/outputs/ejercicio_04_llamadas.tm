@@ -39,13 +39,13 @@
  23:    LD 0,1(5)
 * write output
  24:   OUT 0,0,0
-* OUTPUT_TEXT_B64 1/1 MS4gSW50ZXJuYWNpb25hbFxu
+* OUTPUT_TEXT_B64 1/1 MS4gSW50ZXJuYWNpb25hbA==
 * text output metadata event
  25:   LDA 0,0(0)
-* OUTPUT_TEXT_B64 1/1 Mi4gTmFjaW9uYWxcbg==
+* OUTPUT_TEXT_B64 1/1 Mi4gTmFjaW9uYWw=
 * text output metadata event
  26:   LDA 0,0(0)
-* OUTPUT_TEXT_B64 1/1 My4gTG9jYWxcbg==
+* OUTPUT_TEXT_B64 1/1 My4gTG9jYWw=
 * text output metadata event
  27:   LDA 0,0(0)
 * OUTPUT_TEXT_B64 1/1 U2VsZWNjaW9uZSBlbCB0aXBvIGRlIGxsYW1hZGE6IA==
