@@ -3,114 +3,130 @@
   0:    LD 6,0(0)
 * reserve TM memory location zero
   1:    ST 0,0(0)
+* OUTPUT_TEXT_B64 1/1 SW5ncmVzZSBlbCBwcmVjaW8gYmFzaWNvIGRlbCBhcnRpY3VsbzogJA==
+* text output metadata event
+  2:   LDA 0,0(0)
 * INPUT_TYPE real
 * read input
-  2:    IN 0,0,0
+  3:    IN 0,0,0
 * store input
-  3:    ST 0,0(5)
-  4:   LDC 0,0(0)
+  4:    ST 0,0(5)
+  5:   LDC 0,0(0)
 * store assignment
-  5:    ST 0,1(5)
-  6:    LD 0,0(5)
-  7:    ST 0,-1(6)
-  8:   LDC 0,500000(0)
-  9:    LD 1,-1(6)
- 10:   SUB 0,1,0
- 11:   JGT 0,2(7)
- 12:   LDC 0,0(0)
- 13:   LDA 7,1(7)
- 14:   LDC 0,1(0)
+  6:    ST 0,1(5)
+  7:    LD 0,0(5)
+  8:    ST 0,-1(6)
+  9:   LDC 0,500000(0)
+ 10:    LD 1,-1(6)
+ 11:   SUB 0,1,0
+ 12:   JGT 0,2(7)
+ 13:   LDC 0,0(0)
+ 14:   LDA 7,1(7)
+ 15:   LDC 0,1(0)
 * if false
- 15:   JEQ 0,17(7)
- 16:   LDC 0,6000(0)
- 17:    ST 0,-1(6)
- 18:    LD 0,0(5)
- 19:    ST 0,-2(6)
- 20:   LDC 0,40000(0)
- 21:    LD 1,-2(6)
- 22:   SUB 0,1,0
- 23:    ST 0,-2(6)
- 24:   LDC 0,500(0)
- 25:    LD 1,-2(6)
- 26:   MUL 0,1,0
- 27:   LDC 1,1000(0)
+ 16:   JEQ 0,17(7)
+ 17:   LDC 0,6000(0)
+ 18:    ST 0,-1(6)
+ 19:    LD 0,0(5)
+ 20:    ST 0,-2(6)
+ 21:   LDC 0,40000(0)
+ 22:    LD 1,-2(6)
+ 23:   SUB 0,1,0
+ 24:    ST 0,-2(6)
+ 25:   LDC 0,500(0)
+ 26:    LD 1,-2(6)
+ 27:   MUL 0,1,0
+ 28:   LDC 1,1000(0)
 * rescale fixed-point product
- 28:   DIV 0,0,1
- 29:    LD 1,-1(6)
- 30:   ADD 0,1,0
+ 29:   DIV 0,0,1
+ 30:    LD 1,-1(6)
+ 31:   ADD 0,1,0
 * store assignment
- 31:    ST 0,1(5)
+ 32:    ST 0,1(5)
 * end if
- 32:   LDA 7,49(7)
- 33:    LD 0,0(5)
- 34:    ST 0,-1(6)
- 35:   LDC 0,40000(0)
- 36:    LD 1,-1(6)
- 37:   SUB 0,1,0
- 38:   JGT 0,2(7)
- 39:   LDC 0,0(0)
- 40:   LDA 7,1(7)
- 41:   LDC 0,1(0)
+ 33:   LDA 7,49(7)
+ 34:    LD 0,0(5)
+ 35:    ST 0,-1(6)
+ 36:   LDC 0,40000(0)
+ 37:    LD 1,-1(6)
+ 38:   SUB 0,1,0
+ 39:   JGT 0,2(7)
+ 40:   LDC 0,0(0)
+ 41:   LDA 7,1(7)
+ 42:   LDC 0,1(0)
 * if false
- 42:   JEQ 0,17(7)
- 43:   LDC 0,6000(0)
- 44:    ST 0,-1(6)
- 45:    LD 0,0(5)
- 46:    ST 0,-2(6)
- 47:   LDC 0,40000(0)
- 48:    LD 1,-2(6)
- 49:   SUB 0,1,0
- 50:    ST 0,-2(6)
- 51:   LDC 0,400(0)
- 52:    LD 1,-2(6)
- 53:   MUL 0,1,0
- 54:   LDC 1,1000(0)
+ 43:   JEQ 0,17(7)
+ 44:   LDC 0,6000(0)
+ 45:    ST 0,-1(6)
+ 46:    LD 0,0(5)
+ 47:    ST 0,-2(6)
+ 48:   LDC 0,40000(0)
+ 49:    LD 1,-2(6)
+ 50:   SUB 0,1,0
+ 51:    ST 0,-2(6)
+ 52:   LDC 0,400(0)
+ 53:    LD 1,-2(6)
+ 54:   MUL 0,1,0
+ 55:   LDC 1,1000(0)
 * rescale fixed-point product
- 55:   DIV 0,0,1
- 56:    LD 1,-1(6)
- 57:   ADD 0,1,0
+ 56:   DIV 0,0,1
+ 57:    LD 1,-1(6)
+ 58:   ADD 0,1,0
 * store assignment
- 58:    ST 0,1(5)
+ 59:    ST 0,1(5)
 * end if
- 59:   LDA 7,22(7)
- 60:    LD 0,0(5)
- 61:    ST 0,-1(6)
- 62:   LDC 0,20000(0)
- 63:    LD 1,-1(6)
- 64:   SUB 0,1,0
- 65:   JGT 0,2(7)
- 66:   LDC 0,0(0)
- 67:   LDA 7,1(7)
- 68:   LDC 0,1(0)
+ 60:   LDA 7,22(7)
+ 61:    LD 0,0(5)
+ 62:    ST 0,-1(6)
+ 63:   LDC 0,20000(0)
+ 64:    LD 1,-1(6)
+ 65:   SUB 0,1,0
+ 66:   JGT 0,2(7)
+ 67:   LDC 0,0(0)
+ 68:   LDA 7,1(7)
+ 69:   LDC 0,1(0)
 * if false
- 69:   JEQ 0,12(7)
- 70:    LD 0,0(5)
- 71:    ST 0,-1(6)
- 72:   LDC 0,20000(0)
- 73:    LD 1,-1(6)
- 74:   SUB 0,1,0
- 75:    ST 0,-1(6)
- 76:   LDC 0,300(0)
- 77:    LD 1,-1(6)
- 78:   MUL 0,1,0
- 79:   LDC 1,1000(0)
+ 70:   JEQ 0,12(7)
+ 71:    LD 0,0(5)
+ 72:    ST 0,-1(6)
+ 73:   LDC 0,20000(0)
+ 74:    LD 1,-1(6)
+ 75:   SUB 0,1,0
+ 76:    ST 0,-1(6)
+ 77:   LDC 0,300(0)
+ 78:    LD 1,-1(6)
+ 79:   MUL 0,1,0
+ 80:   LDC 1,1000(0)
 * rescale fixed-point product
- 80:   DIV 0,0,1
+ 81:   DIV 0,0,1
 * store assignment
- 81:    ST 0,1(5)
- 82:    LD 0,0(5)
- 83:    ST 0,-1(6)
- 84:    LD 0,1(5)
- 85:    LD 1,-1(6)
- 86:   ADD 0,1,0
+ 82:    ST 0,1(5)
+ 83:    LD 0,0(5)
+ 84:    ST 0,-1(6)
+ 85:    LD 0,1(5)
+ 86:    LD 1,-1(6)
+ 87:   ADD 0,1,0
 * store assignment
- 87:    ST 0,2(5)
- 88:    LD 0,1(5)
-* OUTPUT_TYPE real
-* write output
- 89:   OUT 0,0,0
- 90:    LD 0,2(5)
+ 88:    ST 0,2(5)
+* OUTPUT_TEXT_B64 1/1 UHJlY2lvIGJhc2ljbzogJA==
+* text output metadata event
+ 89:   LDA 0,0(0)
+ 90:    LD 0,0(5)
 * OUTPUT_TYPE real
 * write output
  91:   OUT 0,0,0
- 92:  HALT 0,0,0
+* OUTPUT_TEXT_B64 1/1 SW1wdWVzdG86ICQ=
+* text output metadata event
+ 92:   LDA 0,0(0)
+ 93:    LD 0,1(5)
+* OUTPUT_TYPE real
+* write output
+ 94:   OUT 0,0,0
+* OUTPUT_TEXT_B64 1/1 UHJlY2lvIHRvdGFsOiAk
+* text output metadata event
+ 95:   LDA 0,0(0)
+ 96:    LD 0,2(5)
+* OUTPUT_TYPE real
+* write output
+ 97:   OUT 0,0,0
+ 98:  HALT 0,0,0

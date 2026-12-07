@@ -3,184 +3,235 @@
   0:    LD 6,0(0)
 * reserve TM memory location zero
   1:    ST 0,0(0)
+* OUTPUT_TEXT_B64 1/1 SW5ncmVzZSBsYSBjYW50aWRhZCBkZSBsbGFtYWRhczog
+* text output metadata event
+  2:   LDA 0,0(0)
 * read input
-  2:    IN 0,0,0
+  3:    IN 0,0,0
 * store input
-  3:    ST 0,0(5)
-  4:   LDC 0,1(0)
+  4:    ST 0,0(5)
+  5:   LDC 0,1(0)
 * store assignment
-  5:    ST 0,1(5)
-  6:   LDC 0,0(0)
+  6:    ST 0,1(5)
+  7:   LDC 0,0(0)
 * store assignment
-  7:    ST 0,3(5)
-  8:   LDC 0,0(0)
+  8:    ST 0,3(5)
+  9:   LDC 0,0(0)
 * store assignment
-  9:    ST 0,6(5)
- 10:    LD 0,1(5)
- 11:    ST 0,-1(6)
- 12:    LD 0,0(5)
- 13:    LD 1,-1(6)
- 14:   SUB 0,1,0
- 15:   JLE 0,2(7)
- 16:   LDC 0,0(0)
- 17:   LDA 7,1(7)
- 18:   LDC 0,1(0)
+ 10:    ST 0,6(5)
+ 11:    LD 0,1(5)
+ 12:    ST 0,-1(6)
+ 13:    LD 0,0(5)
+ 14:    LD 1,-1(6)
+ 15:   SUB 0,1,0
+ 16:   JLE 0,2(7)
+ 17:   LDC 0,0(0)
+ 18:   LDA 7,1(7)
+ 19:   LDC 0,1(0)
 * while false
- 19:   JEQ 0,125(7)
+ 20:   JEQ 0,135(7)
+* OUTPUT_TEXT_B64 1/1 LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+* text output metadata event
+ 21:   LDA 0,0(0)
+* OUTPUT_TEXT_B64 1/1 TnVtZXJvIGRlIGxsYW1hZGE6IA==
+* text output metadata event
+ 22:   LDA 0,0(0)
+ 23:    LD 0,1(5)
+* write output
+ 24:   OUT 0,0,0
+* OUTPUT_TEXT_B64 1/1 MS4gSW50ZXJuYWNpb25hbFxu
+* text output metadata event
+ 25:   LDA 0,0(0)
+* OUTPUT_TEXT_B64 1/1 Mi4gTmFjaW9uYWxcbg==
+* text output metadata event
+ 26:   LDA 0,0(0)
+* OUTPUT_TEXT_B64 1/1 My4gTG9jYWxcbg==
+* text output metadata event
+ 27:   LDA 0,0(0)
+* OUTPUT_TEXT_B64 1/1 U2VsZWNjaW9uZSBlbCB0aXBvIGRlIGxsYW1hZGE6IA==
+* text output metadata event
+ 28:   LDA 0,0(0)
 * read input
- 20:    IN 0,0,0
+ 29:    IN 0,0,0
 * store input
- 21:    ST 0,2(5)
+ 30:    ST 0,2(5)
+* OUTPUT_TEXT_B64 1/1 SW5ncmVzZSBsYSBkdXJhY2lvbiBlbiBtaW51dG9zOiA=
+* text output metadata event
+ 31:   LDA 0,0(0)
 * INPUT_TYPE real
 * read input
- 22:    IN 0,0,0
+ 32:    IN 0,0,0
 * store input
- 23:    ST 0,4(5)
- 24:   LDC 0,0(0)
+ 33:    ST 0,4(5)
+ 34:   LDC 0,0(0)
 * store assignment
- 25:    ST 0,5(5)
- 26:    LD 0,2(5)
- 27:    ST 0,-1(6)
- 28:   LDC 0,1(0)
- 29:    LD 1,-1(6)
- 30:   SUB 0,1,0
- 31:   JEQ 0,2(7)
- 32:   LDC 0,0(0)
- 33:   LDA 7,1(7)
- 34:   LDC 0,1(0)
-* if false
- 35:   JEQ 0,30(7)
- 36:    LD 0,4(5)
+ 35:    ST 0,5(5)
+ 36:    LD 0,2(5)
  37:    ST 0,-1(6)
- 38:   LDC 0,3000(0)
+ 38:   LDC 0,1(0)
  39:    LD 1,-1(6)
  40:   SUB 0,1,0
- 41:   JLE 0,2(7)
+ 41:   JEQ 0,2(7)
  42:   LDC 0,0(0)
  43:   LDA 7,1(7)
  44:   LDC 0,1(0)
 * if false
- 45:   JEQ 0,3(7)
- 46:   LDC 0,7590(0)
-* store assignment
- 47:    ST 0,5(5)
-* end if
- 48:   LDA 7,16(7)
- 49:   LDC 0,7590(0)
- 50:    ST 0,-1(6)
- 51:    LD 0,4(5)
- 52:    ST 0,-2(6)
- 53:   LDC 0,3000(0)
- 54:    LD 1,-2(6)
- 55:   SUB 0,1,0
- 56:    ST 0,-2(6)
- 57:   LDC 0,3030(0)
- 58:    LD 1,-2(6)
- 59:   MUL 0,1,0
- 60:   LDC 1,1000(0)
-* rescale fixed-point product
- 61:   DIV 0,0,1
- 62:    LD 1,-1(6)
- 63:   ADD 0,1,0
-* store assignment
- 64:    ST 0,5(5)
-* end if
- 65:   LDA 7,66(7)
- 66:    LD 0,2(5)
- 67:    ST 0,-1(6)
- 68:   LDC 0,2(0)
- 69:    LD 1,-1(6)
- 70:   SUB 0,1,0
- 71:   JEQ 0,2(7)
- 72:   LDC 0,0(0)
- 73:   LDA 7,1(7)
- 74:   LDC 0,1(0)
+ 45:   JEQ 0,30(7)
+ 46:    LD 0,4(5)
+ 47:    ST 0,-1(6)
+ 48:   LDC 0,3000(0)
+ 49:    LD 1,-1(6)
+ 50:   SUB 0,1,0
+ 51:   JLE 0,2(7)
+ 52:   LDC 0,0(0)
+ 53:   LDA 7,1(7)
+ 54:   LDC 0,1(0)
 * if false
- 75:   JEQ 0,30(7)
- 76:    LD 0,4(5)
+ 55:   JEQ 0,3(7)
+ 56:   LDC 0,7590(0)
+* store assignment
+ 57:    ST 0,5(5)
+* end if
+ 58:   LDA 7,16(7)
+ 59:   LDC 0,7590(0)
+ 60:    ST 0,-1(6)
+ 61:    LD 0,4(5)
+ 62:    ST 0,-2(6)
+ 63:   LDC 0,3000(0)
+ 64:    LD 1,-2(6)
+ 65:   SUB 0,1,0
+ 66:    ST 0,-2(6)
+ 67:   LDC 0,3030(0)
+ 68:    LD 1,-2(6)
+ 69:   MUL 0,1,0
+ 70:   LDC 1,1000(0)
+* rescale fixed-point product
+ 71:   DIV 0,0,1
+ 72:    LD 1,-1(6)
+ 73:   ADD 0,1,0
+* store assignment
+ 74:    ST 0,5(5)
+* end if
+ 75:   LDA 7,66(7)
+ 76:    LD 0,2(5)
  77:    ST 0,-1(6)
- 78:   LDC 0,3000(0)
+ 78:   LDC 0,2(0)
  79:    LD 1,-1(6)
  80:   SUB 0,1,0
- 81:   JLE 0,2(7)
+ 81:   JEQ 0,2(7)
  82:   LDC 0,0(0)
  83:   LDA 7,1(7)
  84:   LDC 0,1(0)
 * if false
- 85:   JEQ 0,3(7)
- 86:   LDC 0,1200(0)
+ 85:   JEQ 0,30(7)
+ 86:    LD 0,4(5)
+ 87:    ST 0,-1(6)
+ 88:   LDC 0,3000(0)
+ 89:    LD 1,-1(6)
+ 90:   SUB 0,1,0
+ 91:   JLE 0,2(7)
+ 92:   LDC 0,0(0)
+ 93:   LDA 7,1(7)
+ 94:   LDC 0,1(0)
+* if false
+ 95:   JEQ 0,3(7)
+ 96:   LDC 0,1200(0)
 * store assignment
- 87:    ST 0,5(5)
+ 97:    ST 0,5(5)
 * end if
- 88:   LDA 7,16(7)
- 89:   LDC 0,1200(0)
- 90:    ST 0,-1(6)
- 91:    LD 0,4(5)
- 92:    ST 0,-2(6)
- 93:   LDC 0,3000(0)
- 94:    LD 1,-2(6)
- 95:   SUB 0,1,0
- 96:    ST 0,-2(6)
- 97:   LDC 0,480(0)
- 98:    LD 1,-2(6)
- 99:   MUL 0,1,0
-100:   LDC 1,1000(0)
+ 98:   LDA 7,16(7)
+ 99:   LDC 0,1200(0)
+100:    ST 0,-1(6)
+101:    LD 0,4(5)
+102:    ST 0,-2(6)
+103:   LDC 0,3000(0)
+104:    LD 1,-2(6)
+105:   SUB 0,1,0
+106:    ST 0,-2(6)
+107:   LDC 0,480(0)
+108:    LD 1,-2(6)
+109:   MUL 0,1,0
+110:   LDC 1,1000(0)
 * rescale fixed-point product
-101:   DIV 0,0,1
-102:    LD 1,-1(6)
-103:   ADD 0,1,0
+111:   DIV 0,0,1
+112:    LD 1,-1(6)
+113:   ADD 0,1,0
 * store assignment
-104:    ST 0,5(5)
+114:    ST 0,5(5)
 * end if
-105:   LDA 7,26(7)
-106:    LD 0,2(5)
-107:    ST 0,-1(6)
-108:   LDC 0,3(0)
-109:    LD 1,-1(6)
-110:   SUB 0,1,0
-111:   JEQ 0,2(7)
-112:   LDC 0,0(0)
-113:   LDA 7,1(7)
-114:   LDC 0,1(0)
+115:   LDA 7,26(7)
+116:    LD 0,2(5)
+117:    ST 0,-1(6)
+118:   LDC 0,3(0)
+119:    LD 1,-1(6)
+120:   SUB 0,1,0
+121:   JEQ 0,2(7)
+122:   LDC 0,0(0)
+123:   LDA 7,1(7)
+124:   LDC 0,1(0)
 * if false
-115:   JEQ 0,16(7)
-116:    LD 0,3(5)
-117:   LDC 1,1(0)
-118:   ADD 0,0,1
-119:    ST 0,3(5)
-120:    LD 0,3(5)
-121:    ST 0,-1(6)
-122:   LDC 0,50(0)
-123:    LD 1,-1(6)
-124:   SUB 0,1,0
-125:   JGT 0,2(7)
-126:   LDC 0,0(0)
-127:   LDA 7,1(7)
-128:   LDC 0,1(0)
+125:   JEQ 0,16(7)
+126:    LD 0,3(5)
+127:   LDC 1,1(0)
+128:   ADD 0,0,1
+129:    ST 0,3(5)
+130:    LD 0,3(5)
+131:    ST 0,-1(6)
+132:   LDC 0,50(0)
+133:    LD 1,-1(6)
+134:   SUB 0,1,0
+135:   JGT 0,2(7)
+136:   LDC 0,0(0)
+137:   LDA 7,1(7)
+138:   LDC 0,1(0)
 * if false
-129:   JEQ 0,2(7)
-130:   LDC 0,600(0)
+139:   JEQ 0,2(7)
+140:   LDC 0,600(0)
 * store assignment
-131:    ST 0,5(5)
-132:    LD 0,6(5)
-133:    ST 0,-1(6)
-134:    LD 0,5(5)
-135:    LD 1,-1(6)
-136:   ADD 0,1,0
+141:    ST 0,5(5)
+142:    LD 0,6(5)
+143:    ST 0,-1(6)
+144:    LD 0,5(5)
+145:    LD 1,-1(6)
+146:   ADD 0,1,0
 * store assignment
-137:    ST 0,6(5)
-138:    LD 0,5(5)
+147:    ST 0,6(5)
+* OUTPUT_TEXT_B64 1/1 Q29zdG8gZGUgbGEgbGxhbWFkYTogJA==
+* text output metadata event
+148:   LDA 0,0(0)
+149:    LD 0,5(5)
 * OUTPUT_TYPE real
 * write output
-139:   OUT 0,0,0
-140:    LD 0,1(5)
-141:   LDC 1,1(0)
-142:   ADD 0,0,1
-143:    ST 0,1(5)
+150:   OUT 0,0,0
+151:    LD 0,1(5)
+152:   LDC 1,1(0)
+153:   ADD 0,0,1
+154:    ST 0,1(5)
 * repeat while
-144:   LDA 7,-135(7)
-145:    LD 0,6(5)
+155:   LDA 7,-145(7)
+* OUTPUT_TEXT_B64 1/1 LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+* text output metadata event
+156:   LDA 0,0(0)
+* OUTPUT_TEXT_B64 1/1 UkVTVU1FTiBERSBMTEFNQURBUw==
+* text output metadata event
+157:   LDA 0,0(0)
+* OUTPUT_TEXT_B64 1/1 VG90YWwgZGUgbGxhbWFkYXMgcHJvY2VzYWRhczog
+* text output metadata event
+158:   LDA 0,0(0)
+159:    LD 0,0(5)
+* write output
+160:   OUT 0,0,0
+* OUTPUT_TEXT_B64 1/1 Q2FudGlkYWQgZGUgbGxhbWFkYXMgbG9jYWxlczog
+* text output metadata event
+161:   LDA 0,0(0)
+162:    LD 0,3(5)
+* write output
+163:   OUT 0,0,0
+* OUTPUT_TEXT_B64 1/1 VG90YWwgYSBwYWdhcjogJA==
+* text output metadata event
+164:   LDA 0,0(0)
+165:    LD 0,6(5)
 * OUTPUT_TYPE real
 * write output
-146:   OUT 0,0,0
-147:  HALT 0,0,0
+166:   OUT 0,0,0
+167:  HALT 0,0,0

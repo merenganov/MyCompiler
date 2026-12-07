@@ -1,4 +1,5 @@
 ; Código intermedio de tres direcciones
+print_text "Ingrese el precio basico del articulo: $"
 read precio
 impuesto = 0
 t1 = precio > 500
@@ -27,5 +28,9 @@ L4:
 L2:
 t12 = precio + impuesto
 total = t12
+print_text "Precio basico: $"
+print precio
+print_text "Impuesto: $"
 print impuesto
+print_text "Precio total: $"
 print total

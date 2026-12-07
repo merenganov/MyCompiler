@@ -45,7 +45,12 @@ class IntermediateCodeGenerator:
                 self.lines.append(f"read {child.get_token_value()}")
         elif node.name == "COUT":
             for child in node.children:
-                self.lines.append(f"print {self._expression(child)}")
+                if child.name == "CADENA":
+                    import json
+                    value = json.dumps(str(child.get_token_value()), ensure_ascii=False)
+                    self.lines.append(f"print_text {value}")
+                else:
+                    self.lines.append(f"print {self._expression(child)}")
         elif node.name == "IF":
             condition = next(c for c in node.children if c.name == "CONDICION")
             then_branch = next(c for c in node.children if c.name == "THEN")

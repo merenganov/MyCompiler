@@ -3,10 +3,24 @@ main {
     real calificacion1, calificacion2, calificacion3, calificacion4, calificacion5;
     real promedio;
 
+    cout("Ingrese matricula (6 digitos): ");
     cin(matricula);
-    cin(calificacion1, calificacion2, calificacion3, calificacion4, calificacion5);
+
+    cout("Ingrese la primera calificacion: ");
+    cin(calificacion1);
+    cout("Ingrese la segunda calificacion: ");
+    cin(calificacion2);
+    cout("Ingrese la tercera calificacion: ");
+    cin(calificacion3);
+    cout("Ingrese la cuarta calificacion: ");
+    cin(calificacion4);
+    cout("Ingrese la quinta calificacion: ");
+    cin(calificacion5);
+
     promedio = (calificacion1 + calificacion2 + calificacion3 + calificacion4 + calificacion5) / 5;
 
+    cout("Matricula: ");
     cout(matricula);
+    cout("Promedio: ");
     cout(promedio);
 }

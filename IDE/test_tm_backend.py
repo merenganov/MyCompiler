@@ -28,6 +28,125 @@ def run_source(source, inputs=()):
 
 
 class TinyMachineBackendTests(unittest.TestCase):
+    def test_text_output_events_follow_executed_tm_instructions(self):
+        cases = [
+            ('main { cout("Listo"); }', (), "Listo"),
+            ('main { cout(23); }', (), "23"),
+            ('main { real x=8.8; cout(x); }', (), "8.8"),
+            ('main { cout("Valor: "); cout(23); cout(" unidades"); }', (),
+             "Valor: 23\n unidades"),
+            ('main { int x; cout("Dato: "); cin(x); cout("x="); cout(x); }',
+             ("12",), "Dato: 12\nx=12"),
+            ('main { if (1==1) { cout("si"); } else { cout("no"); } }', (), "si"),
+            ('main { int i=0; while (i<2) { cout("v"); cout(i); i++; } }', (),
+             "v0\nv1"),
+            ('main { if (1==0) { cout("omitido"); } cout("visible"); }', (), "visible"),
+        ]
+        for source, inputs, expected in cases:
+            with self.subTest(source=source):
+                output, tm, _ = run_source(source, inputs)
+                self.assertEqual(output, expected)
+                if '"' in source:
+                    self.assertIn("* OUTPUT_TEXT", tm)
+
+    def test_output_text_metadata_is_bound_to_executed_instruction_and_input_order(self):
+        source = 'main { int n; cout("Matricula: "); cin(n); cout(n); }'
+        semantic = compile_source(source)
+        tm = CodeGenerator(semantic.symbol_table).generate(semantic.annotated_ast)
+        events = []
+        output, _ = TMRunner().run(
+            tm,
+            input_provider=lambda address, prompt: events.append(("input", prompt)) or "123456",
+            output_callback=lambda chunk: events.append(("output", chunk)),
+        )
+        self.assertEqual(output, "Matricula: 123456\n123456")
+        self.assertEqual(events[0], ("output", "Matricula: "))
+        self.assertEqual(events[1], ("input", "Matricula: "))
+
+        # Reference TM skips '*' comments and sees only legal numeric instructions.
+        numeric_lines = [line for line in tm.splitlines()
+                         if line.strip() and not line.lstrip().startswith("*")]
+        self.assertTrue(all(":" in line for line in numeric_lines))
+        self.assertTrue(all(line.split(":", 1)[1].strip().split()[0] in {
+            "LD", "ST", "LDA", "LDC", "IN", "OUT", "ADD", "SUB", "MUL", "DIV",
+            "JLT", "JLE", "JGT", "JGE", "JEQ", "JNE", "HALT",
+        } for line in numeric_lines))
+
+    def test_long_unicode_text_metadata_is_chunked_for_reference_line_limit(self):
+        message = "Información académica: " + ("áβ" * 140)
+        output, tm, _ = run_source(f'main {{ cout("{message}"); }}')
+        self.assertEqual(output, message)
+        self.assertTrue(all(len(line.encode("utf-8")) < 121 for line in tm.splitlines()))
+        self.assertGreater(tm.count("OUTPUT_TEXT_B64"), 1)
+
+    def test_intermediate_code_represents_text_output(self):
+        semantic = compile_source('main { cout("Ingrese dato: "); cout(7); }')
+        code = IntermediateCodeGenerator().generate(semantic.annotated_ast)
+        self.assertIn('print_text "Ingrese dato: "', code)
+        self.assertIn('print 7', code)
+
+    def test_updated_group2_exercise_one_from_gui_execution_path(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from ui.ide_window import IDEWindow
+
+        source = (Path(__file__).parent / "samples" / "grupo2" /
+                  "ejercicio_01_promedio.txt").read_text(encoding="utf-8")
+
+        class Editor:
+            def get(self, start, end):
+                return source
+
+        class Notebook:
+            def select(self, value):
+                pass
+
+        class Panels:
+            intermedio = "ci"
+            codigo_tm = "tm"
+            exec_out = "execution"
+            results_notebook = Notebook()
+            bottom_pane = Notebook()
+
+            def __init__(self):
+                self.values = {}
+
+            def set_text(self, widget, value):
+                self.values[widget] = value
+
+        class Root:
+            def update_idletasks(self):
+                pass
+
+        window = IDEWindow.__new__(IDEWindow)
+        window.text_area = Editor()
+        window.panels = Panels()
+        window.state = SimpleNamespace(current_file="ejercicio_01_promedio.txt")
+        window.root = Root()
+        supplied = iter(("123456", "9", "8", "10", "8", "9"))
+        prompts = []
+        visible_before_dialog = []
+
+        def askstring(title, prompt, parent=None):
+            prompts.append(prompt)
+            visible_before_dialog.append(window.panels.values.get(window.panels.exec_out, ""))
+            return next(supplied)
+
+        try:
+            with patch("ui.ide_window.simpledialog.askstring", side_effect=askstring):
+                window._ui_run()
+            rendered = window.panels.values[window.panels.exec_out]
+            self.assertIn("Ingrese matricula (6 digitos): 123456", rendered)
+            self.assertIn("Matricula: 123456", rendered)
+            self.assertIn("Promedio: 8.8", rendered)
+            self.assertEqual(len(prompts), 6)
+            self.assertIn("Ingrese la primera calificacion:", prompts[1])
+            self.assertIn("Ingrese matricula (6 digitos): ", visible_before_dialog[0])
+            self.assertIn("Ingrese la primera calificacion: ", visible_before_dialog[1])
+        finally:
+            for path in window._backend_paths():
+                Path(path).unlink(missing_ok=True)
+
     def test_language_program_matrix(self):
         """Run 34 representative end-to-end source/data/result cases."""
         cases = [
@@ -80,7 +199,11 @@ class TinyMachineBackendTests(unittest.TestCase):
 
         samples = Path(__file__).parent / "samples" / "grupo2"
         cases = [
-            ("ejercicio_01_promedio", "123456 80.5 90 100 70 89.5", "123456\n86"),
+            ("ejercicio_01_promedio", "123456 9 8 10 8 9",
+             "Ingrese matricula (6 digitos): 123456\nIngrese la primera calificacion: 9\n"
+             "Ingrese la segunda calificacion: 8\nIngrese la tercera calificacion: 10\n"
+             "Ingrese la cuarta calificacion: 8\nIngrese la quinta calificacion: 9\n"
+             "Matricula: 123456\nPromedio: 8.8"),
             ("ejercicio_02_temperatura", "80", "60"),
             ("ejercicio_03_impuestos", "600", "286\n886"),
             ("ejercicio_04_llamadas", "4 1 4 2 5 3 3 3 8",

@@ -1,6 +1,12 @@
 ; Código intermedio de tres direcciones
+anioActual = 2026
+print_text "Ingrese el numero de los ultimos anios a evaluar: "
 read cantidadAnios
+t1 = anioActual - cantidadAnios
+t2 = t1 + 1
+anio = t2
 aniosProcesados = 0
+aniosSinProduccion = 0
 total1 = 0
 total2 = 0
 total3 = 0
@@ -9,46 +15,79 @@ total5 = 0
 maximoVino2 = -1
 anioMaximo = 0
 L1:
-t1 = aniosProcesados < cantidadAnios
-ifFalse t1 goto L2
-read anio
+t3 = aniosProcesados < cantidadAnios
+ifFalse t3 goto L2
+print_text "Ingrese los datos de produccion del anio: "
+print anio
+print_text "Litros producidos del vino tipo 1: "
 read vino1
+print_text "Litros producidos del vino tipo 2: "
 read vino2
+print_text "Litros producidos del vino tipo 3: "
 read vino3
+print_text "Litros producidos del vino tipo 4: "
 read vino4
+print_text "Litros producidos del vino tipo 5: "
 read vino5
-t2 = vino1 + vino2
-t3 = t2 + vino3
-t4 = t3 + vino4
-t5 = t4 + vino5
-totalAnual = t5
+t4 = vino1 + vino2
+t5 = t4 + vino3
+t6 = t5 + vino4
+t7 = t6 + vino5
+totalAnual = t7
+print_text "Produccion total del anio: "
+print anio
+print_text "Total de litros producidos: "
 print totalAnual
-t6 = total1 + vino1
-total1 = t6
-t7 = total2 + vino2
-total2 = t7
-t8 = total3 + vino3
-total3 = t8
-t9 = total4 + vino4
-total4 = t9
-t10 = total5 + vino5
-total5 = t10
-t11 = vino2 > maximoVino2
-ifFalse t11 goto L3
+t8 = total1 + vino1
+total1 = t8
+t9 = total2 + vino2
+total2 = t9
+t10 = total3 + vino3
+total3 = t10
+t11 = total4 + vino4
+total4 = t11
+t12 = total5 + vino5
+total5 = t12
+t13 = vino2 > maximoVino2
+ifFalse t13 goto L3
 maximoVino2 = vino2
 anioMaximo = anio
 L3:
-t12 = vino3 == 0
-ifFalse t12 goto L5
+t14 = vino3 == 0
+ifFalse t14 goto L5
+print_text "Anio sin produccion de vino tipo 3: "
 print anio
+aniosSinProduccion = aniosSinProduccion + 1
 L5:
+anio = anio + 1
 aniosProcesados = aniosProcesados + 1
 goto L1
 L2:
+print_text "Total de litros del vino tipo 1: "
 print total1
+print_text "Total de litros del vino tipo 2: "
 print total2
+print_text "Total de litros del vino tipo 3: "
 print total3
+print_text "Total de litros del vino tipo 4: "
 print total4
+print_text "Total de litros del vino tipo 5: "
 print total5
+t15 = cantidadAnios > 0
+ifFalse t15 goto L7
+print_text "Anio con mayor produccion de vino tipo 2: "
 print anioMaximo
+print_text "Cantidad maxima de litros del vino tipo 2: "
 print maximoVino2
+t16 = aniosSinProduccion == 0
+ifFalse t16 goto L9
+print_text "Todos los anios tuvieron produccion de vino tipo 3."
+goto L10
+L9:
+print_text "Cantidad de anios sin produccion de vino tipo 3: "
+print aniosSinProduccion
+L10:
+goto L8
+L7:
+print_text "No se registraron anios de produccion."
+L8:

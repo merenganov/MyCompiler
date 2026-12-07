@@ -1,7 +1,9 @@
 main {
     real precio, impuesto, total;
 
+    cout("Ingrese el precio basico del articulo: $");
     cin(precio);
+
     impuesto = 0;
 
     if (precio > 500) {
@@ -17,6 +19,13 @@ main {
     }
 
     total = precio + impuesto;
+
+    cout("Precio basico: $");
+    cout(precio);
+
+    cout("Impuesto: $");
     cout(impuesto);
+
+    cout("Precio total: $");
     cout(total);
 }

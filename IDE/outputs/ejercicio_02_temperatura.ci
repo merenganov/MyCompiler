@@ -1,6 +1,14 @@
 ; Código intermedio de tres direcciones
+print_text "Ingrese el numero de sonidos del grillo por minuto: "
 read sonidos
-t1 = sonidos / 4
-t2 = t1 + 40
-temperatura = t2
+t1 = sonidos >= 0
+ifFalse t1 goto L1
+t2 = sonidos / 4
+t3 = t2 + 40
+temperatura = t3
+print_text "Temperatura en grados Fahrenheit: "
 print temperatura
+goto L2
+L1:
+print_text "Error: El numero de sonidos no puede ser negativo."
+L2:

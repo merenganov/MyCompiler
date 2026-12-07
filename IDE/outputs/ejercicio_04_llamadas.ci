@@ -1,4 +1,5 @@
 ; Código intermedio de tres direcciones
+print_text "Ingrese la cantidad de llamadas: "
 read cantidad
 numero = 1
 llamadasLocales = 0
@@ -6,7 +7,15 @@ total = 0
 L1:
 t1 = numero <= cantidad
 ifFalse t1 goto L2
+print_text "------------------------------"
+print_text "Numero de llamada: "
+print numero
+print_text "1. Internacional\\n"
+print_text "2. Nacional\\n"
+print_text "3. Local\\n"
+print_text "Seleccione el tipo de llamada: "
 read tipo
+print_text "Ingrese la duracion en minutos: "
 read duracion
 costo = 0
 t2 = tipo == 1
@@ -49,8 +58,16 @@ L8:
 L4:
 t14 = total + costo
 total = t14
+print_text "Costo de la llamada: $"
 print costo
 numero = numero + 1
 goto L1
 L2:
+print_text "------------------------------"
+print_text "RESUMEN DE LLAMADAS"
+print_text "Total de llamadas procesadas: "
+print cantidad
+print_text "Cantidad de llamadas locales: "
+print llamadasLocales
+print_text "Total a pagar: $"
 print total

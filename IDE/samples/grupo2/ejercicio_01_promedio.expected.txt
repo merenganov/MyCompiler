@@ -1,2 +1,8 @@
-123456
-86
+Ingrese matricula (6 digitos): 123456
+Ingrese la primera calificacion: 9
+Ingrese la segunda calificacion: 8
+Ingrese la tercera calificacion: 10
+Ingrese la cuarta calificacion: 8
+Ingrese la quinta calificacion: 9
+Matricula: 123456
+Promedio: 8.8

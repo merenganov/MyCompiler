@@ -2,6 +2,7 @@
 
 from core.code_emitter import CodeEmitter
 from core.token_type import TokenType
+import base64
 
 
 class CodeGenerationError(ValueError):
@@ -82,6 +83,16 @@ class CodeGenerator:
             return
         if node.name == "COUT":
             for expression in node.children:
+                if expression.name == "CADENA":
+                    # Louden TM accepts '*' comment lines.  The integrated runner
+                    # associates this metadata with the following executable LDA
+                    # no-op, so control-flow decides visibility without making the
+                    # reference simulator print a fabricated numeric value.
+                    for metadata in self._output_text_metadata(expression.get_token_value()):
+                        self.emitter.emit_comment(metadata)
+                    self.emitter.emit_rm("LDA", CodeEmitter.AC, 0, CodeEmitter.AC,
+                                         "text output metadata event")
+                    continue
                 self._expression(expression)
                 if expression.get_annotation("type") == "real":
                     self.emitter.emit_comment("OUTPUT_TYPE real")
@@ -150,6 +161,14 @@ class CodeGenerator:
         self._expression(value, force_real=target.get_annotation("type") == "real")
         self.emitter.emit_rm("ST", CodeEmitter.AC, self._address(target), CodeEmitter.GP,
                              "store assignment")
+
+    @staticmethod
+    def _output_text_metadata(value):
+        encoded = base64.b64encode(str(value).encode("utf-8")).decode("ascii")
+        chunks = [encoded[index:index + 80] for index in range(0, len(encoded), 80)] or [""]
+        total = len(chunks)
+        return [f"OUTPUT_TEXT_B64 {index}/{total} {chunk}"
+                for index, chunk in enumerate(chunks, start=1)]
 
     def _update(self, target, token_type):
         amount = self.SCALE if target.get_annotation("type") == "real" else 1

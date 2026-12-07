@@ -3177,27 +3177,39 @@ class IDEWindow:
             self.panels.set_text(self.panels.exec_out,
                                  "No se ejecutó TM porque falló la compilación actual.\n")
             return
-        input_count = sum(1 for line in tm_code.splitlines()
-                          if ": IN " in line or line.lstrip().split(":", 1)[-1].strip().startswith("IN "))
-        inputs = []
-        if input_count:
+        visible_output = ["Ejecución en curso.\n\nSalidas:\n"]
+
+        def show_output(chunk):
+            visible_output.append(chunk)
+            self.panels.set_text(self.panels.exec_out, "".join(visible_output))
+            try:
+                self.root.update_idletasks()
+            except Exception:
+                pass
+
+        def request_input(address, prompt):
+            caption = prompt.strip() or "Entrada"
             raw = simpledialog.askstring(
-                "Datos para TM",
-                f"Introduce {input_count} dato(s), separados por espacios o comas:",
+                "Entrada TM", f"{caption}\n\nIngrese el dato solicitado:",
                 parent=self.root,
             )
-            if raw is None:
-                self.panels.set_text(self.panels.exec_out, "Ejecución cancelada por el usuario.\n")
-                return
-            inputs = [part for part in raw.replace(",", " ").split()]
+            return raw
+
         try:
             tm_path, _ = self._backend_paths()
-            output, steps = TMRunner().run_file(tm_path, inputs)
-            text = f"Ejecución completada en {steps} instrucciones.\n"
-            text += "\nSalidas:\n" + (output + "\n" if output else "(sin salida)\n")
-            self.panels.set_text(self.panels.exec_out, text)
+            output, steps = TMRunner().run_file(
+                tm_path, input_provider=request_input, output_callback=show_output
+            )
+            self.panels.set_text(
+                self.panels.exec_out,
+                f"Ejecución completada en {steps} instrucciones.\n\nSalidas:\n"
+                + (output + "\n" if output else "(sin salida)\n"),
+            )
         except (TMExecutionError, ValueError) as error:
-            self.panels.set_text(self.panels.exec_out, f"Error de ejecución TM:\n{error}\n")
+            if str(error).startswith("Ejecución cancelada"):
+                self.panels.set_text(self.panels.exec_out, "Ejecución cancelada por el usuario.\n")
+            else:
+                self.panels.set_text(self.panels.exec_out, f"Error de ejecución TM:\n{error}\n")
 
 
 

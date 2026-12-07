@@ -1,6 +1,8 @@
 """Small interpreter for the Louden TM text format used by this project."""
 
 from decimal import Decimal, InvalidOperation
+import base64
+import json
 import re
 
 
@@ -14,26 +16,55 @@ class TMRunner:
     MEMORY = 1024
     MAX_STEPS = 1_000_000
 
-    def run_file(self, path, inputs=()):
+    def run_file(self, path, inputs=(), input_provider=None, output_callback=None):
         with open(path, "r", encoding="utf-8") as stream:
-            return self.run(stream.read(), inputs)
+            return self.run(stream.read(), inputs, input_provider, output_callback)
 
-    def run(self, program, inputs=()):
+    def run(self, program, inputs=(), input_provider=None, output_callback=None):
         instructions = []
         input_types = {}
         output_types = {}
+        output_texts = {}
         next_input_type = "int"
         next_output_type = "int"
+        next_output_text = None
+        next_output_text_parts = None
         for raw_line in program.splitlines():
             line = raw_line.strip()
             if not line:
                 continue
             if line.startswith("*"):
-                marker = line[1:].strip().upper()
-                if marker == "INPUT_TYPE REAL":
+                marker = line[1:].strip()
+                marker_upper = marker.upper()
+                if marker_upper == "INPUT_TYPE REAL":
                     next_input_type = "real"
-                elif marker == "OUTPUT_TYPE REAL":
+                elif marker_upper == "OUTPUT_TYPE REAL":
                     next_output_type = "real"
+                elif marker_upper.startswith("OUTPUT_TEXT_B64 "):
+                    try:
+                        fields = marker.split(maxsplit=2)
+                        _, sequence = fields[:2]
+                        chunk = fields[2] if len(fields) > 2 else ""
+                        part, total = (int(value) for value in sequence.split("/", 1))
+                        if not 1 <= part <= total:
+                            raise ValueError("secuencia fuera de rango")
+                        if next_output_text_parts is None:
+                            next_output_text_parts = {"total": total, "chunks": {}}
+                        if next_output_text_parts["total"] != total:
+                            raise ValueError("cantidad de partes inconsistente")
+                        next_output_text_parts["chunks"][part] = chunk
+                        if len(next_output_text_parts["chunks"]) == total:
+                            encoded = "".join(next_output_text_parts["chunks"][i]
+                                              for i in range(1, total + 1))
+                            next_output_text = base64.b64decode(encoded, validate=True).decode("utf-8")
+                            next_output_text_parts = None
+                    except (ValueError, UnicodeDecodeError) as error:
+                        raise TMExecutionError("Metadato OUTPUT_TEXT inválido") from error
+                elif marker_upper.startswith("OUTPUT_TEXT "):
+                    try:
+                        next_output_text = json.loads(marker[len("OUTPUT_TEXT "):])
+                    except (json.JSONDecodeError, TypeError) as error:
+                        raise TMExecutionError("Metadato OUTPUT_TEXT inválido") from error
                 continue
             match = re.fullmatch(r"(\d+)\s*:\s*([A-Za-z]+)\s+(.*)", line)
             if not match:
@@ -54,6 +85,9 @@ class TMRunner:
             if op == "IN":
                 input_types[address] = next_input_type
                 next_input_type = "int"
+            if next_output_text is not None:
+                output_texts[address] = next_output_text
+                next_output_text = None
             if op == "OUT":
                 output_types[address] = next_output_type
                 next_output_type = "int"
@@ -64,6 +98,7 @@ class TMRunner:
         memory = [0] * self.MEMORY
         memory[0] = self.MEMORY - 1
         output = []
+        current_line = ""
         pc = 0
         steps = 0
 
@@ -75,15 +110,34 @@ class TMRunner:
             op, (r, x, y) = instructions[address]
             pc += 1
             registers[7] = pc
+            if address in output_texts:
+                current_line += output_texts[address]
+                if output_callback:
+                    output_callback(output_texts[address])
             if op == "HALT":
+                if current_line:
+                    output.append(current_line)
+                    if output_callback:
+                        output_callback("\n")
                 return "\n".join(output), steps
             if op == "IN":
-                if input_index >= len(values):
-                    raise TMExecutionError(f"Faltan datos de entrada para la instrucción {address}")
+                if input_provider is not None:
+                    try:
+                        supplied = input_provider(address, current_line)
+                    except Exception:
+                        raise
+                    if supplied is None:
+                        raise TMExecutionError("Ejecución cancelada al solicitar entrada")
+                    raw_value = str(supplied)
+                else:
+                    if input_index >= len(values):
+                        raise TMExecutionError(f"Faltan datos de entrada para la instrucción {address}")
+                    raw_value = values[input_index]
+                    input_index += 1
                 try:
-                    value = Decimal(values[input_index].replace(",", "."))
+                    value = Decimal(raw_value.replace(",", "."))
                 except InvalidOperation as error:
-                    raise TMExecutionError(f"Entrada no numérica: {values[input_index]!r}") from error
+                    raise TMExecutionError(f"Entrada no numérica: {raw_value!r}") from error
                 if not value.is_finite():
                     raise TMExecutionError("La entrada debe ser un número finito")
                 if input_types.get(address) == "real":
@@ -92,14 +146,25 @@ class TMRunner:
                     if value != value.to_integral_value():
                         raise TMExecutionError(f"Se esperaba un entero y se recibió {value}")
                     registers[r] = int(value)
-                input_index += 1
+                # Echo input only when an executed text output left a prompt
+                # pending, matching an interactive terminal conversation.
+                if current_line:
+                    output.append(current_line + raw_value)
+                    current_line = ""
+                    if output_callback:
+                        output_callback(raw_value + "\n")
             elif op == "OUT":
                 value = registers[r]
                 if output_types.get(address) == "real":
                     rendered = f"{Decimal(value) / self.SCALE:.3f}".rstrip("0").rstrip(".")
-                    output.append(rendered if rendered not in {"-0", ""} else "0")
+                    rendered = rendered if rendered not in {"-0", ""} else "0"
                 else:
-                    output.append(str(int(value)))
+                    rendered = str(int(value))
+                current_line += rendered
+                output.append(current_line)
+                current_line = ""
+                if output_callback:
+                    output_callback(rendered + "\n")
             elif op in {"ADD", "SUB", "MUL", "DIV"}:
                 a, b = registers[x], registers[y]
                 if op == "ADD":
