@@ -6,7 +6,7 @@ import tkinter as tk
 
 
 
-from tkinter import ttk, font
+from tkinter import ttk, font, simpledialog
 
 
 
@@ -35,6 +35,9 @@ from core.syntax_error import SyntaxErrorCompiler
 
 
 from core.semantic import SemanticAnalyzer
+from core.code_generator import CodeGenerator, CodeGenerationError
+from core.intermediate_code import IntermediateCodeGenerator
+from core.tm_runner import TMRunner, TMExecutionError
 
 
 
@@ -255,6 +258,9 @@ class IDEWindow:
 
 
         self.state = IDEState()
+        self._last_tm = None
+        self._last_ci = None
+        self._last_backend_source = None
 
 
 
@@ -3111,31 +3117,99 @@ class IDEWindow:
 
 
 
+    def _backend_paths(self):
+        output_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "outputs")
+        os.makedirs(output_dir, exist_ok=True)
+        source_path = self.state.current_file
+        stem = os.path.splitext(os.path.basename(source_path))[0] if source_path else "programa"
+        return os.path.join(output_dir, stem + ".tm"), os.path.join(output_dir, stem + ".ci")
+
+    def _compile_backend(self):
+        """Re-run all front-end phases and generate fresh outputs for this source text."""
+        source = self.text_area.get("1.0", "end-1c")
+        self._last_tm = self._last_ci = self._last_backend_source = None
+        if hasattr(self.panels, "codigo_tm"):
+            self.panels.set_text(self.panels.codigo_tm, "")
+        self.panels.set_text(self.panels.intermedio, "")
+        tm_path, ci_path = self._backend_paths()
+        try:
+            for path in (tm_path, ci_path):
+                if os.path.exists(path):
+                    os.remove(path)
+            tokens, lexical_errors = Lexer(source).tokenize()
+            if lexical_errors:
+                raise CodeGenerationError("El análisis léxico encontró errores")
+            syntax_tree = Parser(tokens).parse()
+            result = SemanticAnalyzer().analyze(syntax_tree)
+            if result.errors.count():
+                details = "\n".join(str(error) for error in result.errors.get_objects())
+                raise CodeGenerationError("El análisis semántico encontró errores:\n" + details)
+            tm_code = CodeGenerator(result.symbol_table).generate(result.annotated_ast)
+            ci_code = IntermediateCodeGenerator().generate(result.annotated_ast)
+            with open(tm_path, "w", encoding="utf-8", newline="\n") as stream:
+                stream.write(tm_code)
+            with open(ci_path, "w", encoding="utf-8", newline="\n") as stream:
+                stream.write(ci_code)
+        except Exception as error:
+            message = f"No se generó código para el programa actual.\n{error}\n"
+            self.panels.set_text(self.panels.intermedio, message)
+            if hasattr(self.panels, "codigo_tm"):
+                self.panels.set_text(self.panels.codigo_tm, message)
+            return None
+        self._last_tm, self._last_ci = tm_code, ci_code
+        self._last_backend_source = source
+        self.panels.set_text(self.panels.intermedio,
+                             f"Código intermedio de tres direcciones ({ci_path})\n\n{ci_code}")
+        if hasattr(self.panels, "codigo_tm"):
+            self.panels.set_text(self.panels.codigo_tm,
+                                 f"Código TM ({tm_path})\n\n{tm_code}")
+        return tm_code
+
     def _ui_compile_ir(self):
-
-
-
         self.panels.results_notebook.select(3)
-
-
-
-        self.panels.set_text(self.panels.intermedio, "Codigo Intermedio (placeholder)\n")
-
-
-
-
-
-
+        self._compile_backend()
 
     def _ui_run(self):
-
-
-
         self.panels.bottom_pane.select(3)
+        self.panels.set_text(self.panels.exec_out, "")
+        tm_code = self._compile_backend()
+        if tm_code is None:
+            self.panels.set_text(self.panels.exec_out,
+                                 "No se ejecutó TM porque falló la compilación actual.\n")
+            return
+        visible_output = ["Ejecución en curso.\n\nSalidas:\n"]
 
+        def show_output(chunk):
+            visible_output.append(chunk)
+            self.panels.set_text(self.panels.exec_out, "".join(visible_output))
+            try:
+                self.root.update_idletasks()
+            except Exception:
+                pass
 
+        def request_input(address, prompt):
+            caption = prompt.strip() or "Entrada"
+            raw = simpledialog.askstring(
+                "Entrada TM", f"{caption}\n\nIngrese el dato solicitado:",
+                parent=self.root,
+            )
+            return raw
 
-        self.panels.set_text(self.panels.exec_out, "Ejecucion (placeholder)\n")
+        try:
+            tm_path, _ = self._backend_paths()
+            output, steps = TMRunner().run_file(
+                tm_path, input_provider=request_input, output_callback=show_output
+            )
+            self.panels.set_text(
+                self.panels.exec_out,
+                f"Ejecución completada en {steps} instrucciones.\n\nSalidas:\n"
+                + (output + "\n" if output else "(sin salida)\n"),
+            )
+        except (TMExecutionError, ValueError) as error:
+            if str(error).startswith("Ejecución cancelada"):
+                self.panels.set_text(self.panels.exec_out, "Ejecución cancelada por el usuario.\n")
+            else:
+                self.panels.set_text(self.panels.exec_out, f"Error de ejecución TM:\n{error}\n")
 
 
 

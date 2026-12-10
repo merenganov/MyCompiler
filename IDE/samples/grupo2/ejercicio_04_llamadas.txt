@@ -1,0 +1,73 @@
+main {
+    int cantidad, numero, tipo, llamadasLocales;
+    real duracion, costo, total;
+
+    cout("Ingrese la cantidad de llamadas: ");
+    cin(cantidad);
+
+    numero = 1;
+    llamadasLocales = 0;
+    total = 0;
+
+    while (numero <= cantidad) {
+
+        cout("------------------------------");
+        cout("Numero de llamada: ");
+        cout(numero);
+
+        cout("1. Internacional");
+        cout("2. Nacional");
+        cout("3. Local");
+
+        cout("Seleccione el tipo de llamada: ");
+        cin(tipo);
+
+        cout("Ingrese la duracion en minutos: ");
+        cin(duracion);
+
+        costo = 0;
+
+        if (tipo == 1) {
+            if (duracion <= 3) {
+                costo = 7.59;
+            } else {
+                costo = 7.59 + (duracion - 3) * 3.03;
+            }
+        } else {
+            if (tipo == 2) {
+                if (duracion <= 3) {
+                    costo = 1.20;
+                } else {
+                    costo = 1.20 + (duracion - 3) * 0.48;
+                }
+            } else {
+                if (tipo == 3) {
+                    llamadasLocales++;
+
+                    if (llamadasLocales > 50) {
+                        costo = 0.60;
+                    }
+                }
+            }
+        }
+
+        total = total + costo;
+
+        cout("Costo de la llamada: $");
+        cout(costo);
+
+        numero++;
+    }
+
+    cout("------------------------------");
+    cout("RESUMEN DE LLAMADAS");
+
+    cout("Total de llamadas procesadas: ");
+    cout(cantidad);
+
+    cout("Cantidad de llamadas locales: ");
+    cout(llamadasLocales);
+
+    cout("Total a pagar: $");
+    cout(total);
+}

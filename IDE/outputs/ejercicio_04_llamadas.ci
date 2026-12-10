@@ -1,0 +1,73 @@
+; Código intermedio de tres direcciones
+print_text "Ingrese la cantidad de llamadas: "
+read cantidad
+numero = 1
+llamadasLocales = 0
+total = 0
+L1:
+t1 = numero <= cantidad
+ifFalse t1 goto L2
+print_text "------------------------------"
+print_text "Numero de llamada: "
+print numero
+print_text "1. Internacional"
+print_text "2. Nacional"
+print_text "3. Local"
+print_text "Seleccione el tipo de llamada: "
+read tipo
+print_text "Ingrese la duracion en minutos: "
+read duracion
+costo = 0
+t2 = tipo == 1
+ifFalse t2 goto L3
+t3 = duracion <= 3
+ifFalse t3 goto L5
+costo = 7.59
+goto L6
+L5:
+t4 = duracion - 3
+t5 = t4 * 3.03
+t6 = 7.59 + t5
+costo = t6
+L6:
+goto L4
+L3:
+t7 = tipo == 2
+ifFalse t7 goto L7
+t8 = duracion <= 3
+ifFalse t8 goto L9
+costo = 1.20
+goto L10
+L9:
+t9 = duracion - 3
+t10 = t9 * 0.48
+t11 = 1.20 + t10
+costo = t11
+L10:
+goto L8
+L7:
+t12 = tipo == 3
+ifFalse t12 goto L11
+llamadasLocales = llamadasLocales + 1
+t13 = llamadasLocales > 50
+ifFalse t13 goto L13
+costo = 0.60
+L13:
+L11:
+L8:
+L4:
+t14 = total + costo
+total = t14
+print_text "Costo de la llamada: $"
+print costo
+numero = numero + 1
+goto L1
+L2:
+print_text "------------------------------"
+print_text "RESUMEN DE LLAMADAS"
+print_text "Total de llamadas procesadas: "
+print cantidad
+print_text "Cantidad de llamadas locales: "
+print llamadasLocales
+print_text "Total a pagar: $"
+print total

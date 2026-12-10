@@ -1,0 +1,16 @@
+main {
+    int sonidos;
+    real temperatura;
+
+    cout("Ingrese el numero de sonidos del grillo por minuto: ");
+    cin(sonidos);
+
+    if (sonidos >= 0) {
+        temperatura = sonidos / 4 + 40;
+
+        cout("Temperatura en grados Fahrenheit: ");
+        cout(temperatura);
+    } else {
+        cout("Error: El numero de sonidos no puede ser negativo.");
+    }
+}

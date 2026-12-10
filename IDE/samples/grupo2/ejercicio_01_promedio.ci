@@ -1,0 +1,23 @@
+; Código intermedio de tres direcciones
+print_text "Ingrese matricula (6 digitos): "
+read matricula
+print_text "Ingrese la primera calificacion: "
+read calificacion1
+print_text "Ingrese la segunda calificacion: "
+read calificacion2
+print_text "Ingrese la tercera calificacion: "
+read calificacion3
+print_text "Ingrese la cuarta calificacion: "
+read calificacion4
+print_text "Ingrese la quinta calificacion: "
+read calificacion5
+t1 = calificacion1 + calificacion2
+t2 = t1 + calificacion3
+t3 = t2 + calificacion4
+t4 = t3 + calificacion5
+t5 = t4 / 5
+promedio = t5
+print_text "Matricula: "
+print matricula
+print_text "Promedio: "
+print promedio

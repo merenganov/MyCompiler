@@ -1,0 +1,200 @@
+* Tiny Machine code generated from validated AST
+* initialize temporary memory pointer
+  0:    LD 6,0(0)
+* reserve TM memory location zero
+  1:    ST 0,0(0)
+* read input
+  2:    IN 0,0,0
+* store input
+  3:    ST 0,0(5)
+  4:   LDC 0,0(0)
+* store assignment
+  5:    ST 0,1(5)
+  6:   LDC 0,0(0)
+* store assignment
+  7:    ST 0,8(5)
+  8:   LDC 0,0(0)
+* store assignment
+  9:    ST 0,9(5)
+ 10:   LDC 0,0(0)
+* store assignment
+ 11:    ST 0,10(5)
+ 12:   LDC 0,0(0)
+* store assignment
+ 13:    ST 0,11(5)
+ 14:   LDC 0,0(0)
+* store assignment
+ 15:    ST 0,12(5)
+ 16:   LDC 0,1000(0)
+ 17:    ST 0,-1(6)
+ 18:   LDC 0,0(0)
+ 19:    LD 1,-1(6)
+ 20:   SUB 0,0,1
+* store assignment
+ 21:    ST 0,14(5)
+ 22:   LDC 0,0(0)
+* store assignment
+ 23:    ST 0,15(5)
+ 24:    LD 0,1(5)
+ 25:    ST 0,-1(6)
+ 26:    LD 0,0(5)
+ 27:    LD 1,-1(6)
+ 28:   SUB 0,1,0
+ 29:   JLT 0,2(7)
+ 30:   LDC 0,0(0)
+ 31:   LDA 7,1(7)
+ 32:   LDC 0,1(0)
+* while false
+ 33:   JEQ 0,93(7)
+* read input
+ 34:    IN 0,0,0
+* store input
+ 35:    ST 0,2(5)
+* INPUT_TYPE real
+* read input
+ 36:    IN 0,0,0
+* store input
+ 37:    ST 0,3(5)
+* INPUT_TYPE real
+* read input
+ 38:    IN 0,0,0
+* store input
+ 39:    ST 0,4(5)
+* INPUT_TYPE real
+* read input
+ 40:    IN 0,0,0
+* store input
+ 41:    ST 0,5(5)
+* INPUT_TYPE real
+* read input
+ 42:    IN 0,0,0
+* store input
+ 43:    ST 0,6(5)
+* INPUT_TYPE real
+* read input
+ 44:    IN 0,0,0
+* store input
+ 45:    ST 0,7(5)
+ 46:    LD 0,3(5)
+ 47:    ST 0,-1(6)
+ 48:    LD 0,4(5)
+ 49:    LD 1,-1(6)
+ 50:   ADD 0,1,0
+ 51:    ST 0,-1(6)
+ 52:    LD 0,5(5)
+ 53:    LD 1,-1(6)
+ 54:   ADD 0,1,0
+ 55:    ST 0,-1(6)
+ 56:    LD 0,6(5)
+ 57:    LD 1,-1(6)
+ 58:   ADD 0,1,0
+ 59:    ST 0,-1(6)
+ 60:    LD 0,7(5)
+ 61:    LD 1,-1(6)
+ 62:   ADD 0,1,0
+* store assignment
+ 63:    ST 0,13(5)
+ 64:    LD 0,13(5)
+* OUTPUT_TYPE real
+* write output
+ 65:   OUT 0,0,0
+ 66:    LD 0,8(5)
+ 67:    ST 0,-1(6)
+ 68:    LD 0,3(5)
+ 69:    LD 1,-1(6)
+ 70:   ADD 0,1,0
+* store assignment
+ 71:    ST 0,8(5)
+ 72:    LD 0,9(5)
+ 73:    ST 0,-1(6)
+ 74:    LD 0,4(5)
+ 75:    LD 1,-1(6)
+ 76:   ADD 0,1,0
+* store assignment
+ 77:    ST 0,9(5)
+ 78:    LD 0,10(5)
+ 79:    ST 0,-1(6)
+ 80:    LD 0,5(5)
+ 81:    LD 1,-1(6)
+ 82:   ADD 0,1,0
+* store assignment
+ 83:    ST 0,10(5)
+ 84:    LD 0,11(5)
+ 85:    ST 0,-1(6)
+ 86:    LD 0,6(5)
+ 87:    LD 1,-1(6)
+ 88:   ADD 0,1,0
+* store assignment
+ 89:    ST 0,11(5)
+ 90:    LD 0,12(5)
+ 91:    ST 0,-1(6)
+ 92:    LD 0,7(5)
+ 93:    LD 1,-1(6)
+ 94:   ADD 0,1,0
+* store assignment
+ 95:    ST 0,12(5)
+ 96:    LD 0,4(5)
+ 97:    ST 0,-1(6)
+ 98:    LD 0,14(5)
+ 99:    LD 1,-1(6)
+100:   SUB 0,1,0
+101:   JGT 0,2(7)
+102:   LDC 0,0(0)
+103:   LDA 7,1(7)
+104:   LDC 0,1(0)
+* if false
+105:   JEQ 0,4(7)
+106:    LD 0,4(5)
+* store assignment
+107:    ST 0,14(5)
+108:    LD 0,2(5)
+* store assignment
+109:    ST 0,15(5)
+110:    LD 0,5(5)
+111:    ST 0,-1(6)
+112:   LDC 0,0(0)
+113:    LD 1,-1(6)
+114:   SUB 0,1,0
+115:   JEQ 0,2(7)
+116:   LDC 0,0(0)
+117:   LDA 7,1(7)
+118:   LDC 0,1(0)
+* if false
+119:   JEQ 0,2(7)
+120:    LD 0,2(5)
+* write output
+121:   OUT 0,0,0
+122:    LD 0,1(5)
+123:   LDC 1,1(0)
+124:   ADD 0,0,1
+125:    ST 0,1(5)
+* repeat while
+126:   LDA 7,-103(7)
+127:    LD 0,8(5)
+* OUTPUT_TYPE real
+* write output
+128:   OUT 0,0,0
+129:    LD 0,9(5)
+* OUTPUT_TYPE real
+* write output
+130:   OUT 0,0,0
+131:    LD 0,10(5)
+* OUTPUT_TYPE real
+* write output
+132:   OUT 0,0,0
+133:    LD 0,11(5)
+* OUTPUT_TYPE real
+* write output
+134:   OUT 0,0,0
+135:    LD 0,12(5)
+* OUTPUT_TYPE real
+* write output
+136:   OUT 0,0,0
+137:    LD 0,15(5)
+* write output
+138:   OUT 0,0,0
+139:    LD 0,14(5)
+* OUTPUT_TYPE real
+* write output
+140:   OUT 0,0,0
+141:  HALT 0,0,0

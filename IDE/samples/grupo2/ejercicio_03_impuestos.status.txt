@@ -1,0 +1,6 @@
+PASS
+Léxico: OK
+Sintáctico: OK
+Semántico: OK
+Generación TM: OK
+Ejecución TM: 42 instrucciones

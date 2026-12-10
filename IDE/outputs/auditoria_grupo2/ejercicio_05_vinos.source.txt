@@ -1,0 +1,50 @@
+main {
+    int cantidadAnios, aniosProcesados, anio;
+    real vino1, vino2, vino3, vino4, vino5;
+    real total1, total2, total3, total4, total5, totalAnual;
+    real maximoVino2;
+    int anioMaximo;
+
+    cin(cantidadAnios);
+    aniosProcesados = 0;
+    total1 = 0;
+    total2 = 0;
+    total3 = 0;
+    total4 = 0;
+    total5 = 0;
+    maximoVino2 = -1;
+    anioMaximo = 0;
+
+    while (aniosProcesados < cantidadAnios) {
+        cin(anio);
+        cin(vino1, vino2, vino3, vino4, vino5);
+        totalAnual = vino1 + vino2 + vino3 + vino4 + vino5;
+        cout(totalAnual);
+
+        total1 = total1 + vino1;
+        total2 = total2 + vino2;
+        total3 = total3 + vino3;
+        total4 = total4 + vino4;
+        total5 = total5 + vino5;
+
+        if (vino2 > maximoVino2) {
+            maximoVino2 = vino2;
+            anioMaximo = anio;
+        }
+        if (vino3 == 0) {
+            cout(anio);
+        }
+
+        aniosProcesados++;
+    }
+
+    cout(total1);
+    cout(total2);
+    cout(total3);
+    cout(total4);
+    cout(total5);
+    cout(anioMaximo);
+    cout(maximoVino2);
+}
+
+

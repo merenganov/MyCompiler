@@ -1,0 +1,31 @@
+; Código intermedio de tres direcciones
+read precio
+impuesto = 0
+t1 = precio > 500
+ifFalse t1 goto L1
+t2 = precio - 40
+t3 = t2 * 0.50
+t4 = 6 + t3
+impuesto = t4
+goto L2
+L1:
+t5 = precio > 40
+ifFalse t5 goto L3
+t6 = precio - 40
+t7 = t6 * 0.40
+t8 = 6 + t7
+impuesto = t8
+goto L4
+L3:
+t9 = precio > 20
+ifFalse t9 goto L5
+t10 = precio - 20
+t11 = t10 * 0.30
+impuesto = t11
+L5:
+L4:
+L2:
+t12 = precio + impuesto
+total = t12
+print impuesto
+print total

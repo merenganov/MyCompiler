@@ -1,0 +1,217 @@
+[
+  {
+    "name": "cantidadAnios",
+    "data_type": "int",
+    "lines": [
+      2,
+      8,
+      18
+    ],
+    "address": 0,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "aniosProcesados",
+    "data_type": "int",
+    "lines": [
+      2,
+      9,
+      18,
+      38
+    ],
+    "address": 1,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "anio",
+    "data_type": "int",
+    "lines": [
+      2,
+      19,
+      32,
+      35
+    ],
+    "address": 2,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "vino1",
+    "data_type": "real",
+    "lines": [
+      3,
+      20,
+      21,
+      24
+    ],
+    "address": 3,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "vino2",
+    "data_type": "real",
+    "lines": [
+      3,
+      20,
+      21,
+      25,
+      30,
+      31
+    ],
+    "address": 4,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "vino3",
+    "data_type": "real",
+    "lines": [
+      3,
+      20,
+      21,
+      26,
+      34
+    ],
+    "address": 5,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "vino4",
+    "data_type": "real",
+    "lines": [
+      3,
+      20,
+      21,
+      27
+    ],
+    "address": 6,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "vino5",
+    "data_type": "real",
+    "lines": [
+      3,
+      20,
+      21,
+      28
+    ],
+    "address": 7,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "total1",
+    "data_type": "real",
+    "lines": [
+      4,
+      10,
+      24,
+      24,
+      41
+    ],
+    "address": 8,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "total2",
+    "data_type": "real",
+    "lines": [
+      4,
+      11,
+      25,
+      25,
+      42
+    ],
+    "address": 9,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "total3",
+    "data_type": "real",
+    "lines": [
+      4,
+      12,
+      26,
+      26,
+      43
+    ],
+    "address": 10,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "total4",
+    "data_type": "real",
+    "lines": [
+      4,
+      13,
+      27,
+      27,
+      44
+    ],
+    "address": 11,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "total5",
+    "data_type": "real",
+    "lines": [
+      4,
+      14,
+      28,
+      28,
+      45
+    ],
+    "address": 12,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "totalAnual",
+    "data_type": "real",
+    "lines": [
+      4,
+      21,
+      22
+    ],
+    "address": 13,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "maximoVino2",
+    "data_type": "real",
+    "lines": [
+      5,
+      15,
+      30,
+      31,
+      47
+    ],
+    "address": 14,
+    "scope": "scope_1",
+    "value": null
+  },
+  {
+    "name": "anioMaximo",
+    "data_type": "int",
+    "lines": [
+      6,
+      16,
+      32,
+      46
+    ],
+    "address": 15,
+    "scope": "scope_1",
+    "value": null
+  }
+]

@@ -1,0 +1,111 @@
+main {
+    int cantidadAnios, aniosProcesados, anio;
+    int anioActual, anioMaximo, aniosSinProduccion;
+
+    real vino1, vino2, vino3, vino4, vino5;
+    real total1, total2, total3, total4, total5;
+    real totalAnual, maximoVino2;
+
+    anioActual = 2026;
+
+    cout("Ingrese el numero de los ultimos anios a evaluar: ");
+    cin(cantidadAnios);
+
+    anio = anioActual - cantidadAnios + 1;
+
+    aniosProcesados = 0;
+    aniosSinProduccion = 0;
+
+    total1 = 0;
+    total2 = 0;
+    total3 = 0;
+    total4 = 0;
+    total5 = 0;
+
+    maximoVino2 = -1;
+    anioMaximo = 0;
+
+    while (aniosProcesados < cantidadAnios) {
+
+        cout("Ingrese los datos de produccion del anio: ");
+        cout(anio);
+
+        cout("Litros producidos del vino tipo 1: ");
+        cin(vino1);
+
+        cout("Litros producidos del vino tipo 2: ");
+        cin(vino2);
+
+        cout("Litros producidos del vino tipo 3: ");
+        cin(vino3);
+
+        cout("Litros producidos del vino tipo 4: ");
+        cin(vino4);
+
+        cout("Litros producidos del vino tipo 5: ");
+        cin(vino5);
+
+        totalAnual = vino1 + vino2 + vino3 + vino4 + vino5;
+
+        cout("Produccion total del anio: ");
+        cout(anio);
+
+        cout("Total de litros producidos: ");
+        cout(totalAnual);
+
+        total1 = total1 + vino1;
+        total2 = total2 + vino2;
+        total3 = total3 + vino3;
+        total4 = total4 + vino4;
+        total5 = total5 + vino5;
+
+        if (vino2 > maximoVino2) {
+            maximoVino2 = vino2;
+            anioMaximo = anio;
+        }
+
+        if (vino3 == 0) {
+            cout("Anio sin produccion de vino tipo 3: ");
+            cout(anio);
+
+            aniosSinProduccion++;
+        }
+
+        anio++;
+        aniosProcesados++;
+    }
+
+    cout("Total de litros del vino tipo 1: ");
+    cout(total1);
+
+    cout("Total de litros del vino tipo 2: ");
+    cout(total2);
+
+    cout("Total de litros del vino tipo 3: ");
+    cout(total3);
+
+    cout("Total de litros del vino tipo 4: ");
+    cout(total4);
+
+    cout("Total de litros del vino tipo 5: ");
+    cout(total5);
+
+    if (cantidadAnios > 0) {
+
+        cout("Anio con mayor produccion de vino tipo 2: ");
+        cout(anioMaximo);
+
+        cout("Cantidad maxima de litros del vino tipo 2: ");
+        cout(maximoVino2);
+
+        if (aniosSinProduccion == 0) {
+            cout("Todos los anios tuvieron produccion de vino tipo 3.");
+        } else {
+            cout("Cantidad de anios sin produccion de vino tipo 3: ");
+            cout(aniosSinProduccion);
+        }
+
+    } else {
+        cout("No se registraron anios de produccion.");
+    }
+}

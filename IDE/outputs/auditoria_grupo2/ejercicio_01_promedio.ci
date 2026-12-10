@@ -1,0 +1,15 @@
+; Código intermedio de tres direcciones
+read matricula
+read calificacion1
+read calificacion2
+read calificacion3
+read calificacion4
+read calificacion5
+t1 = calificacion1 + calificacion2
+t2 = t1 + calificacion3
+t3 = t2 + calificacion4
+t4 = t3 + calificacion5
+t5 = t4 / 5
+promedio = t5
+print matricula
+print promedio
